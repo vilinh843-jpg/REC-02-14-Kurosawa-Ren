@@ -233,10 +233,62 @@
       display: flex;
       justify-content: space-between;
       align-items: center;
+      flex-wrap: wrap;
+      gap: 8px;
       padding: 9px 14px;
       background: var(--surface);
       border-bottom: 1px solid var(--border);
       font-size: 0.76rem;
+    }
+    .pv-ctrls { display: flex; align-items: center; gap: 6px; flex-wrap: wrap; }
+    .pv-btn {
+      background: #232042;
+      border: 1px solid var(--border);
+      color: var(--text);
+      font-size: 0.7rem;
+      font-weight: 600;
+      padding: 4px 8px;
+      border-radius: 6px;
+      transition: background var(--ease), border-color var(--ease);
+    }
+    .pv-btn:hover { background: #2F2A59; border-color: var(--secondary); }
+    .pv-btn.on { background: rgba(124, 58, 237, 0.35); border-color: var(--secondary); color: #fff; }
+    .pv-btn.off { background: rgba(244, 63, 94, 0.22); border-color: var(--accent); color: #FDA4AF; }
+    .pv-tabs { display: flex; gap: 6px; padding: 8px 12px; background: #131127; border-bottom: 1px solid var(--border); }
+    .pv-pane { display: none; flex-direction: column; justify-content: space-between; gap: 10px; flex: 1; }
+    .pv-pane.act { display: flex; }
+    .pv-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      padding: 7px 10px;
+      border-radius: 7px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      font-size: 0.76rem;
+    }
+    .pv-row.top1 { border-color: var(--accent); background: rgba(244, 63, 94, 0.12); }
+    .pv-chat-in {
+      display: flex;
+      gap: 6px;
+      padding: 7px 8px;
+      border-top: 1px solid var(--border);
+      background: #17162E;
+    }
+    .pv-chat-in input {
+      flex: 1;
+      min-width: 0;
+      padding: 5px 8px;
+      font-size: 0.74rem;
+      border-radius: 6px;
+    }
+    .pv-msg.host {
+      background: rgba(124, 58, 237, 0.18);
+      border-left: 2px solid var(--secondary);
+      padding: 5px 7px;
+      border-radius: 0 6px 6px 0;
+      color: #F5F3FF;
     }
     .pv-top-left { display: flex; align-items: center; gap: 8px; font-weight: 700; color: var(--text-strong); }
     .pv-live {
@@ -697,34 +749,70 @@
           </div>
         </div>
 
-        <div class="preview-shell" aria-label="Xem trước khung Livestream MiraLive Japan">
+        <div class="preview-shell" aria-label="Xem trước khung Livestream MiraLive Japan tương tác">
           <div class="pv-top">
             <div class="pv-top-left"><span class="pv-live">● LIVE</span><span>MiraLive Japan · Shimokitazawa</span></div>
-            <div class="pv-meta"><span id="pvViewers">2.418 đang xem</span><span>01:45</span></div>
+            <div class="pv-ctrls">
+              <button type="button" class="pv-btn on" id="pvMic">Mic: Bật</button>
+              <button type="button" class="pv-btn on" id="pvCam">Cam: Góc rộng</button>
+              <div class="pv-meta"><span id="pvViewers">2.418 đang xem</span><span>01:45</span></div>
+            </div>
           </div>
           <div class="pv-body">
-            <div class="pv-stage">
-              <div class="pv-pills">
-                <span class="pv-pill" id="pvActivity">Làm bánh quy matcha</span>
-                <span class="pv-pill" id="pvOutfit">Đồ hầu gái trắng-đen ren</span>
+            <div class="pv-stage" style="padding:0;">
+              <div class="pv-tabs" role="tablist">
+                <button type="button" class="pv-btn on pv-tab" data-pt="live">Màn Hình Live</button>
+                <button type="button" class="pv-btn pv-tab" data-pt="top">Top Donate</button>
+                <button type="button" class="pv-btn pv-tab" data-pt="req">Yêu Cầu Chat</button>
               </div>
-              <div class="pv-alert">
-                <div class="pv-alert-top" id="pvAlertTop">SUPERCHAT ĐỎ · ¥50.000 · @kuro_0214 [TOP 1]</div>
-                <div class="pv-alert-text" id="pvAlertMsg">"Mặc bộ hầu gái đi nướng bánh cố tình cúi sát camera câu tiền bọn ngốc này à. Tiện thể, cửa sổ bếp tầng bốn nhà cậu vẫn đang mở hé một khe đấy."</div>
-              </div>
-              <div class="pv-switch-bar" role="group" aria-label="Chọn cảnh stream xem trước">
-                <button type="button" class="pv-chip active" data-scene="bake">Làm bánh hầu gái</button>
-                <button type="button" class="pv-chip" data-scene="game">Chơi game đêm</button>
-                <button type="button" class="pv-chip" data-scene="sing">Hát &amp; Tâm sự</button>
+              <div style="padding:14px;display:flex;flex-direction:column;flex:1;">
+                <div class="pv-pane act" data-pp="live">
+                  <div class="pv-pills">
+                    <span class="pv-pill" id="pvActivity">Làm bánh quy matcha</span>
+                    <span class="pv-pill" id="pvOutfit">Đồ hầu gái trắng-đen ren</span>
+                    <span class="pv-pill" id="pvCamState">Góc rộng · 1080p</span>
+                  </div>
+                  <div class="pv-alert" id="pvAlertBox">
+                    <div class="pv-alert-top" id="pvAlertTop">SUPERCHAT ĐỎ · ¥50.000 · @kuro_0214 [TOP 1]</div>
+                    <div class="pv-alert-text" id="pvAlertMsg">"Mày mặc bộ hầu gái đi nướng bánh cố tình cúi sát camera câu tiền bọn ngốc này à. Tiện thể, cửa sổ bếp tầng bốn nhà mày vẫn đang mở hé một khe đấy."</div>
+                    <button type="button" class="pv-btn" id="pvAck" style="margin-top:8px;">Đánh dấu đã đọc</button>
+                  </div>
+                  <div class="pv-switch-bar" role="group" aria-label="Chọn cảnh stream xem trước">
+                    <button type="button" class="pv-chip active" data-scene="bake">Làm bánh hầu gái</button>
+                    <button type="button" class="pv-chip" data-scene="game">Chơi game đêm</button>
+                    <button type="button" class="pv-chip" data-scene="sing">Hát &amp; Tâm sự</button>
+                  </div>
+                </div>
+                <div class="pv-pane" data-pp="top" style="justify-content:flex-start;">
+                  <div class="pv-row top1"><span><strong>#1 @kuro_0214</strong> · 11 tháng</span><span style="color:#FDA4AF;font-family:var(--font-mono);font-weight:700;">¥480.000</span></div>
+                  <div class="pv-row"><span><strong>#2 renji_tk</strong></span><span style="color:#A78BFA;font-family:var(--font-mono);">¥65.000</span></div>
+                  <div class="pv-row"><span><strong>#3 mika_99</strong></span><span style="color:#A78BFA;font-family:var(--font-mono);">¥32.000</span></div>
+                </div>
+                <div class="pv-pane" data-pp="req" style="justify-content:flex-start;">
+                  <div class="pv-row"><span>Hát 1 bài acoustic trước khi nghỉ</span><button type="button" class="pv-btn pv-take">Nhận kèo</button></div>
+                  <div class="pv-row"><span>Xoay 1 vòng khoe bộ hầu gái</span><button type="button" class="pv-btn pv-take">Nhận kèo</button></div>
+                  <div class="pv-row"><span>Đọc công thức bánh matcha</span><button type="button" class="pv-btn pv-take">Nhận kèo</button></div>
+                </div>
               </div>
             </div>
             <div class="pv-chat">
-              <div class="pv-chat-hdr"><span>Live Chat</span><span style="color:#F43F5E;">TOP 1 GHIM</span></div>
-              <div class="pv-pin">
-                <div class="pv-pin-h"><span>@kuro_0214</span><span id="pvPinYen">¥50.000</span></div>
-                <div id="pvPinText">Cửa sổ bếp tầng bốn nhà cậu vẫn đang mở hé một khe đấy — đi đóng lại ngay.</div>
+              <div class="pv-chat-hdr">
+                <span>Live Chat</span>
+                <div style="display:flex;gap:4px;">
+                  <button type="button" class="pv-btn on pv-flt" data-pf="all">Tất cả</button>
+                  <button type="button" class="pv-btn pv-flt" data-pf="don">Donate</button>
+                  <button type="button" class="pv-btn" id="pvSlow">Chậm: Tắt</button>
+                </div>
               </div>
-              <div class="pv-msgs" id="pvChatList"></div>
+              <div class="pv-pin" id="pvPinBox" style="cursor:pointer;" title="Bấm để thu gọn/mở rộng">
+                <div class="pv-pin-h"><span>@kuro_0214</span><span id="pvPinYen">¥50.000</span></div>
+                <div id="pvPinText">Cửa sổ bếp tầng bốn nhà mày vẫn đang mở hé một khe đấy — đi đóng lại ngay.</div>
+              </div>
+              <div class="pv-msgs" id="pvChatList" style="max-height:175px;overflow-y:auto;"></div>
+              <div class="pv-chat-in">
+                <input type="text" id="pvChatInput" placeholder="Thử nhắn vào Live Chat..." aria-label="Nhắn thử vào Live Chat" />
+                <button type="button" class="pv-btn on" id="pvChatSend">Gửi</button>
+              </div>
             </div>
           </div>
         </div>
@@ -816,31 +904,31 @@
               <div class="char-sub">25 TUỔI · NAM · KỸ SƯ AN NINH MẠNG REMOTE (IKEBUKURO) · TOP 1 DONATE 11 THÁNG</div>
             </div>
             <div class="mode-tabs" role="tablist">
-              <button type="button" class="mode-tab active" data-face="online">Mặt Trên Mạng</button>
-              <button type="button" class="mode-tab" data-face="irl">Mặt Ngoài Đời &amp; Switch</button>
+              <button type="button" class="mode-tab active" data-face="online">Trên Mạng (tao – mày)</button>
+              <button type="button" class="mode-tab" data-face="irl">Ngoài Đời (anh – em)</button>
             </div>
           </div>
 
           <div class="char-meta-grid">
             <div class="meta-box">
-              <div class="meta-lbl">Ngoại hình</div>
-              <div class="meta-val">Cao 1m82, dáng gầy mảnh vai thẳng, tóc đen rủ nhẹ che mi, kính gọng mảnh, hoodie đen quá khổ.</div>
+              <div class="meta-lbl">Ngoại hình &amp; Dấu riêng</div>
+              <div class="meta-val">Cao 1m82 (~66kg), gầy nhưng vai thẳng chắc tay, da tái, tóc đen rủ che mi, kính gọng mảnh, nốt ruồi nhỏ sau dái tai trái &amp; vết sẹo mảnh trên đốt ngón trỏ phải.</div>
             </div>
             <div class="meta-box">
-              <div class="meta-lbl">Mùi hương &amp; Dấu hiệu</div>
-              <div class="meta-val">Cà phê đen đóng lon lạnh, bạc hà cay. Ghen thì gõ ngón tay vào điện thoại; bị trêu ngược thì đỏ bừng vành tai.</div>
+              <div class="meta-lbl">Mùi hương &amp; Thói quen</div>
+              <div class="meta-val">Cà phê đen lon không đường ướp lạnh, bạc hà cay. Căn hộ Ikebukuro 3 màn hình 4K ngăn nắp kiểu OCD; ghen thì gõ ngón trỏ vào điện thoại, bị trêu ngược thì đỏ bừng vành tai.</div>
             </div>
             <div class="meta-box">
-              <div class="meta-lbl">Khởi đầu nhận diện</div>
-              <div class="meta-val">Ở đầu truyện bạn chỉ biết nick @kuro_0214 — chưa biết tên thật, khuôn mặt hay nghề nghiệp của hắn.</div>
+              <div class="meta-lbl">Nguồn gốc mốc 02:14</div>
+              <div class="meta-val">11 tháng trước vô tình lọt vào buổi live đầu tiên của bạn lúc đúng 02:14 sáng khi mất ngủ — từ đó nghiện nặng và giữ Top 1 bảng donate không nhường ai.</div>
             </div>
           </div>
 
           <p id="renDesc" style="margin:0 0 14px; color:#CBD5E1; font-size:0.94rem;">
-            Mồm miệng cay độc chuẩn dân diễn đàn Nhật: chê bạn chơi game gà, soi từng phân cổ áo trễ vai hay viền ren bộ đồ hầu gái — nhưng tay vừa gõ chửi đã quăng thẳng Superchat đỏ ¥50.000 và mắng sấp mặt bất kỳ gã fan nào dám thả thính bạn.
+            Trên khung chat và DM ẩn danh, hắn luôn xưng <strong>tao – mày</strong> cực kỳ sỗ sàng, mồm miệng cay độc chuẩn dân diễn đàn Nhật: chê bạn chơi game gà, soi từng phân cổ áo trễ vai hay viền ren bộ đồ hầu gái — nhưng tay vừa gõ chửi đã quăng thẳng Superchat đỏ ¥50.000 và mắng sấp mặt mọi gã fan dám thả thính bạn.
           </p>
           <div class="quote-box" id="renQuote">
-            "Cầm năm vạn yên này mà mua cái tạp dề mới tử tế hơn đi. Cúi xuống lò nướng kiểu đó làm bẩn hết khung chat rồi."
+            "Cầm năm vạn yên của tao mà mua cái tạp dề mới tử tế hơn đi. Mày cúi xuống lò nướng kiểu đó làm bẩn hết khung chat rồi."
           </div>
         </div>
 
@@ -895,8 +983,8 @@
               <input id="fChannel" type="text" placeholder="vd: Yuna_BakeNight" />
             </div>
             <div class="field">
-              <label for="fPronouns">Cách xưng hô mong muốn</label>
-              <input id="fPronouns" type="text" placeholder="vd: tôi - anh / em - anh" />
+              <label for="fPronouns">Cách xưng hô khi gặp mặt ngoài đời</label>
+              <input id="fPronouns" type="text" placeholder="mặc định: em - anh (trên mạng hắn luôn xưng tao - mày)" />
             </div>
             <div class="field">
               <label for="fAge">Độ tuổi (Tùy chọn — Mặc định để trống)</label>
@@ -1051,9 +1139,9 @@
           activity: 'Làm bánh quy matcha',
           outfit: 'Đồ hầu gái trắng-đen ren',
           alertTop: 'SUPERCHAT ĐỎ · ¥50.000 · @kuro_0214 [TOP 1]',
-          alertMsg: '"Mặc bộ hầu gái đi nướng bánh cố tình cúi sát camera câu tiền bọn ngốc này à. Tiện thể, cửa sổ bếp tầng bốn nhà cậu vẫn đang mở hé một khe đấy."',
+          alertMsg: '"Mày mặc bộ hầu gái đi nướng bánh cố tình cúi sát camera câu tiền bọn ngốc này à. Tiện thể, cửa sổ bếp tầng bốn nhà mày vẫn đang mở hé một khe đấy."',
           pinYen: '¥50.000',
-          pinText: 'Cửa sổ bếp tầng bốn nhà cậu vẫn đang mở hé một khe đấy — đi đóng lại ngay.',
+          pinText: 'Cửa sổ bếp tầng bốn nhà mày vẫn đang mở hé một khe đấy — đi đóng lại ngay.',
           chats: [
             { u: 'mika_99', t: 'Bánh nhìn giòn quá trời ơi, cho xin công thức với!!' },
             { u: 'renji_tk', t: 'Bộ hầu gái hôm nay xịn thật sự, tạp dề ren hợp quá' },
@@ -1066,12 +1154,12 @@
           activity: 'Chơi game kinh dị đêm khuya',
           outfit: 'Áo trễ vai mỏng & quần ngắn',
           alertTop: 'SUPERCHAT ĐỎ · ¥30.000 · @kuro_0214 [TOP 1]',
-          alertMsg: '"Giật mình có tí mà tụt cả dây áo rồi kìa, kéo lên ngay đi. Chơi gà thế này mà cũng có hơn ba nghìn đứa ngồi cổ vũ."',
+          alertMsg: '"Giật mình có tí mà tụt cả dây áo rồi kìa, kéo lên ngay cho tao. Mày chơi gà thế này mà cũng có hơn ba nghìn đứa ngồi cổ vũ."',
           pinYen: '¥30.000',
-          pinText: 'Kéo dây áo bên vai trái lên ngay đi. Hôm nay ở tiệm tiện lợi cậu mua sữa dâu chứ gì.',
+          pinText: 'Kéo dây áo bên vai trái lên ngay. Hôm nay ở tiệm tiện lợi mày mua sữa dâu chứ gì.',
           chats: [
             { u: 'kaito_fps', t: 'Chạy bên phải kìa chủ kênh ơi không là ăn jumpscare bây giờ!!' },
-            { u: '@kuro_0214', k: true, t: 'Đừng có ôm gối sát camera nữa, cố tình câu donate đúng không.' },
+            { u: '@kuro_0214', k: true, t: 'Đừng có ôm gối sát camera nữa, mày cố tình câu donate đúng không.' },
             { u: 'haru_milk', t: 'Ông Top 1 miệng chê mà tháng này ném nửa triệu yên rồi đó haha' }
           ]
         },
@@ -1080,25 +1168,25 @@
           activity: 'Hát acoustic & Tâm sự 02:00',
           outfit: 'Áo len mỏng hở xương quai xanh',
           alertTop: 'SUPERCHAT ĐỎ · ¥50.000 · @kuro_0214 [TOP 1]',
-          alertMsg: '"Hát lại đoạn điệp khúc vừa rồi đi. Đừng đọc bình luận của thằng vừa hỏi cậu có bạn trai chưa, rác mắt."',
+          alertMsg: '"Hát lại đoạn điệp khúc vừa rồi cho tao nghe. Đừng đọc bình luận của thằng vừa hỏi mày có bạn trai chưa, rác mắt."',
           pinYen: '¥50.000',
           pinText: 'Hát lại đoạn vừa rồi — chỉ nhìn thẳng vào camera thôi.',
           chats: [
             { u: 'yuki_music', t: 'Giọng đêm khuya nghe nghiện thật sự, hát thêm một bài nữa đi' },
             { u: 'daigo_22', t: 'Chủ kênh xinh quá, có người yêu chưa vậy cho anh ứng tuyển' },
-            { u: '@kuro_0214', k: true, t: 'Biến khỏi kênh này đi thằng rác rưởi, cậu ấy không rảnh tiếp loại như mày.' }
+            { u: '@kuro_0214', k: true, t: 'Biến khỏi kênh này đi thằng rác rưởi, nó không rảnh tiếp loại như mày.' }
           ]
         }
       };
 
       const REN_FACES = {
         online: {
-          desc: 'Mồm miệng cay độc chuẩn dân diễn đàn Nhật: chê bạn chơi game gà, soi từng phân cổ áo trễ vai hay viền ren bộ đồ hầu gái — nhưng tay vừa gõ chửi đã quăng thẳng Superchat đỏ ¥50.000 và mắng sấp mặt bất kỳ gã fan nào dám thả thính bạn.',
-          quote: '"Cầm năm vạn yên này mà mua cái tạp dề mới tử tế hơn đi. Cúi xuống lò nướng kiểu đó làm bẩn hết khung chat rồi."'
+          desc: 'Trên khung chat và DM ẩn danh, hắn luôn xưng tao – mày cực kỳ sỗ sàng, mồm miệng cay độc chuẩn dân diễn đàn Nhật: chê bạn chơi game gà, soi từng phân cổ áo trễ vai hay viền ren bộ đồ hầu gái — nhưng tay vừa gõ chửi đã quăng thẳng Superchat đỏ ¥50.000 và mắng sấp mặt mọi gã fan dám thả thính bạn.',
+          quote: '"Cầm năm vạn yên của tao mà mua cái tạp dề mới tử tế hơn đi. Mày cúi xuống lò nướng kiểu đó làm bẩn hết khung chat rồi."'
         },
         irl: {
-          desc: 'Ngoài đời lầm lì u ám, ghen tuông nặng và mang bản năng chiếm hữu mạnh khi dồn bạn vào góc phòng — nhưng điểm yếu chí mạng là cơn nghiện bạn không thuốc chữa. Chỉ cần bạn gọi thẳng @kuro_0214 bằng giọng làm stream và trêu ngược lại, vành tai trắng của hắn lập tức đỏ rực và mất sạch phòng tuyến.',
-          quote: '"Đừng có dùng cái giọng làm stream đó mà gọi tên tôi… khốn thật, cậu cố tình chỉnh dây váy hầu gái ngay trước mặt tôi đúng không…"'
+          desc: 'Gặp mặt ngoài đời thực, hắn lập tức đổi hẳn sang xưng anh – em trầm khàn, chậm rãi và nặng tính chiếm hữu. Ngoài mặt lầm lì khó gần nhưng điểm yếu chí mạng là cơn nghiện bạn không thuốc chữa: chỉ cần bạn gọi thẳng @kuro_0214 bằng giọng làm stream và trêu ngược lại, vành tai quanh nốt ruồi nhỏ sau tai trái của hắn lập tức đỏ rực và mất sạch phòng tuyến.',
+          quote: '"Đừng có dùng cái giọng làm stream đó mà gọi tên anh… khốn thật, em cố tình chỉnh dây váy hầu gái ngay trước mặt anh đúng không…"'
         }
       };
 
@@ -1106,7 +1194,7 @@
         yuna: {
           name: 'Yuna',
           channel: 'Yuna_BakeNight',
-          pronouns: 'tôi - anh',
+          pronouns: 'em - anh',
           focus: 'Làm bánh ngọt đêm khuya, hát acoustic nhẹ và trò chuyện cùng fan',
           outfits: 'Váy ngắn cổ vuông mát mẻ, áo trễ vai và bộ đồ hầu gái trắng-đen viền ren mỗi dịp đạt mốc donate',
           look: 'Tóc nâu dài buộc lỏng lệch một bên, làn da sáng hay ửng hồng khi đứng cạnh lò nướng, nụ cười dễ gần',
@@ -1117,7 +1205,7 @@
         sora: {
           name: 'Sora',
           channel: 'SoraPlays_JP',
-          pronouns: 'tôi - anh',
+          pronouns: 'em - anh',
           focus: 'Chơi game kinh dị/FPS đêm khuya, tâm sự và mặc đồ hầu gái khi thua kèo cược với khung chat',
           outfits: 'Áo trễ vai rộng, quần ngắn mát mẻ, tất cao cổ và đồ hầu gái ren khi trả kèo',
           look: 'Tóc đen ngắn ngang xương quai xanh, ánh mắt sắc linh hoạt, giọng nói gọn và bắt mic',
@@ -1206,7 +1294,7 @@ VIII. KHUNG HÌNH ĐÓNG BĂNG CỦA CẢNH HIỆN TẠI
 IX. GHI CHÚ VĂN PHONG, CHẾ ĐỘ & THỎA THUẬN RIÊNG
 ====================================================================
 - Chế độ hiện tại: /nsfw (đậm/nhẹ/tắt), /mood, /length.
-- Mọi lưu ý riêng về nhịp độ, cách xưng hô hoặc gu tương tác tôi từng nhắc cần tiếp tục giữ nguyên.`;
+- Giữ nguyên quy tắc xưng hô hai mặt của Kurosawa Ren (trên mạng @kuro_0214 xưng tao – mày; gặp mặt trực tiếp xưng anh – em) và mọi lưu ý riêng về nhịp độ hoặc gu tương tác tôi từng nhắc.`;
 
       const SAVE_P2 = `(OOC: NẠP HỒ SƠ CHUYỂN SINH — TIẾP TỤC CÂU CHUYỆN TỪ PHÒNG CHAT CŨ)
 
@@ -1260,6 +1348,12 @@ Dưới đây là toàn bộ HỒ SƠ CHUYỂN SINH 9 mục từ phòng chat tr�
       }
 
       // Render Hero Preview
+      let pvOnlyDonate = false;
+      function applyPvFilter() {
+        document.querySelectorAll('#pvChatList .pv-msg').forEach(m => {
+          m.style.display = (pvOnlyDonate && !m.dataset.don) ? 'none' : '';
+        });
+      }
       function renderScene(key) {
         const s = SCENES[key];
         document.getElementById('pvViewers').textContent = s.viewers;
@@ -1267,6 +1361,8 @@ Dưới đây là toàn bộ HỒ SƠ CHUYỂN SINH 9 mục từ phòng chat tr�
         document.getElementById('pvOutfit').textContent = s.outfit;
         document.getElementById('pvAlertTop').textContent = s.alertTop;
         document.getElementById('pvAlertMsg').textContent = s.alertMsg;
+        document.getElementById('pvAlertBox').style.opacity = '1';
+        document.getElementById('pvAck').textContent = 'Đánh dấu đã đọc';
         document.getElementById('pvPinYen').textContent = s.pinYen;
         document.getElementById('pvPinText').textContent = s.pinText;
         const list = document.getElementById('pvChatList');
@@ -1274,6 +1370,7 @@ Dưới đây là toàn bộ HỒ SƠ CHUYỂN SINH 9 mục từ phòng chat tr�
         s.chats.forEach(c => {
           const row = document.createElement('div');
           row.className = 'pv-msg' + (c.k ? ' kuro' : '');
+          if (c.k) row.dataset.don = '1';
           const u = document.createElement('span');
           u.className = 'pv-u' + (c.k ? ' k' : '');
           u.textContent = c.u + ':';
@@ -1281,6 +1378,7 @@ Dưới đây là toàn bộ HỒ SƠ CHUYỂN SINH 9 mục từ phòng chat tr�
           row.appendChild(document.createTextNode(' ' + c.t));
           list.appendChild(row);
         });
+        applyPvFilter();
       }
 
       document.querySelectorAll('.pv-chip').forEach(btn => {
@@ -1290,6 +1388,83 @@ Dưới đây là toàn bộ HỒ SƠ CHUYỂN SINH 9 mục từ phòng chat tr�
           renderScene(btn.dataset.scene);
         });
       });
+
+      const pvMic = document.getElementById('pvMic');
+      pvMic.addEventListener('click', () => {
+        const off = pvMic.classList.toggle('off');
+        pvMic.classList.toggle('on', !off);
+        pvMic.textContent = off ? 'Mic: Tắt tiếng' : 'Mic: Bật';
+      });
+      const pvCam = document.getElementById('pvCam');
+      const pvCamState = document.getElementById('pvCamState');
+      const camModes = ['Góc rộng', 'Cận mặt', 'Tạm che'];
+      let camIdx = 0;
+      pvCam.addEventListener('click', () => {
+        camIdx = (camIdx + 1) % 3;
+        pvCam.textContent = 'Cam: ' + camModes[camIdx];
+        pvCam.classList.toggle('off', camIdx === 2);
+        pvCam.classList.toggle('on', camIdx !== 2);
+        pvCamState.textContent = camModes[camIdx] + ' · 1080p';
+      });
+      document.querySelectorAll('.pv-tab').forEach(t => {
+        t.addEventListener('click', () => {
+          document.querySelectorAll('.pv-tab').forEach(x => x.classList.remove('on'));
+          t.classList.add('on');
+          document.querySelectorAll('.pv-pane').forEach(p => {
+            p.classList.toggle('act', p.dataset.pp === t.dataset.pt);
+          });
+        });
+      });
+      const pvAck = document.getElementById('pvAck');
+      const pvAlertBox = document.getElementById('pvAlertBox');
+      pvAck.addEventListener('click', () => {
+        const dimmed = pvAlertBox.style.opacity === '0.45';
+        pvAlertBox.style.opacity = dimmed ? '1' : '0.45';
+        pvAck.textContent = dimmed ? 'Đánh dấu đã đọc' : 'Đã đọc';
+      });
+      document.querySelectorAll('.pv-take').forEach(b => {
+        b.addEventListener('click', () => {
+          const on = b.classList.toggle('on');
+          b.textContent = on ? 'Đã nhận' : 'Nhận kèo';
+        });
+      });
+      document.querySelectorAll('.pv-flt').forEach(b => {
+        b.addEventListener('click', () => {
+          document.querySelectorAll('.pv-flt').forEach(x => x.classList.remove('on'));
+          b.classList.add('on');
+          pvOnlyDonate = b.dataset.pf === 'don';
+          applyPvFilter();
+        });
+      });
+      const pvSlow = document.getElementById('pvSlow');
+      pvSlow.addEventListener('click', () => {
+        const on = pvSlow.classList.toggle('off');
+        pvSlow.textContent = on ? 'Chậm: 10s' : 'Chậm: Tắt';
+      });
+      document.getElementById('pvPinBox').addEventListener('click', () => {
+        const pt = document.getElementById('pvPinText');
+        pt.style.display = pt.style.display === 'none' ? '' : 'none';
+      });
+      const pvChatInput = document.getElementById('pvChatInput');
+      function sendPvChat() {
+        const val = pvChatInput.value.trim();
+        if (!val) return;
+        const list = document.getElementById('pvChatList');
+        const row = document.createElement('div');
+        row.className = 'pv-msg host';
+        row.dataset.don = '1';
+        const u = document.createElement('span');
+        u.className = 'pv-u';
+        u.style.color = '#34D399';
+        u.textContent = '[CHỦ KÊNH] Bạn:';
+        row.appendChild(u);
+        row.appendChild(document.createTextNode(' ' + val));
+        list.appendChild(row);
+        list.scrollTop = list.scrollHeight;
+        pvChatInput.value = '';
+      }
+      document.getElementById('pvChatSend').addEventListener('click', sendPvChat);
+      pvChatInput.addEventListener('keydown', e => { if (e.key === 'Enter') sendPvChat(); });
 
       // Render Ren Two Faces
       document.querySelectorAll('.mode-tab').forEach(tab => {
@@ -1328,7 +1503,7 @@ Dưới đây là toàn bộ HỒ SƠ CHUYỂN SINH 9 mục từ phòng chat tr�
 
         const ageAttr = !isNaN(validAge) ? ` age="${validAge}"` : '';
         const xml = `<user_profile>
-  <streamer name="${escapeXml(fName.value.trim() || 'Yuna')}" channel="${escapeXml(fChannel.value.trim() || 'Yuna_BakeNight')}" gender="Nữ"${ageAttr} pronouns="${escapeXml(fPronouns.value.trim() || 'tôi - anh')}" />
+  <streamer name="${escapeXml(fName.value.trim() || 'Yuna')}" channel="${escapeXml(fChannel.value.trim() || 'Yuna_BakeNight')}" gender="Nữ"${ageAttr} pronouns="${escapeXml(fPronouns.value.trim() || 'em - anh')}" />
   <content focus="${escapeXml(fFocus.value.trim() || 'Làm bánh, chơi game, hát và tâm sự')}" outfits="${escapeXml(fOutfits.value.trim() || 'Đồ mát mẻ, áo trễ vai, thỉnh thoảng mặc đồ hầu gái')}" />
   <appearance look="${escapeXml(fLook.value.trim() || 'Tự nhiên, cuốn hút')}" traits="${escapeXml(fTraits.value.trim() || 'Duyên dáng khi lên sóng, tinh ý ngoài đời')}" />
   <dynamic switch_preference="${escapeXml(fSwitch.value)}" />
