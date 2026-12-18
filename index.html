@@ -290,6 +290,20 @@
       border-radius: 0 6px 6px 0;
       color: #F5F3FF;
     }
+    .pv-cmdbar {
+      display: none;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      padding: 7px 12px;
+      background: #1A1333;
+      border-top: 1px solid var(--border-strong);
+      font-family: var(--font-mono);
+      font-size: 0.72rem;
+      color: #FDA4AF;
+    }
+    .pv-cmdbar.show { display: flex; }
+    .pv-cmdtxt { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; flex: 1; }
     .pv-top-left { display: flex; align-items: center; gap: 8px; font-weight: 700; color: var(--text-strong); }
     .pv-live {
       background: var(--accent);
@@ -794,6 +808,10 @@
                   <div class="pv-row"><span>Đọc công thức bánh matcha</span><button type="button" class="pv-btn pv-take">Nhận kèo</button></div>
                 </div>
               </div>
+              <div class="pv-cmdbar" id="pvCmdBar">
+                <span class="pv-cmdtxt" id="pvCmdTxt"></span>
+                <button type="button" class="pv-btn on" id="pvCmdCopy">Copy lệnh</button>
+              </div>
             </div>
             <div class="pv-chat">
               <div class="pv-chat-hdr">
@@ -1060,8 +1078,13 @@
             <tbody>
               <tr>
                 <td><strong>Khung Livestream PC</strong></td>
-                <td><code>/stream</code></td>
-                <td>Hiển thị màn hình live nằm ngang MiraLive kèm dòng chat, Superchat đỏ và yêu cầu từ fan.</td>
+                <td><code>/stream</code> · <code>/tắt-live</code></td>
+                <td>Mở hoặc cập nhật màn hình live nằm ngang MiraLive; gõ <code>/tắt-live</code> để kết thúc sóng.</td>
+              </tr>
+              <tr>
+                <td><strong>Thao tác trực tiếp trên sóng</strong></td>
+                <td><code>/nhận-kèo [tên kèo]</code> · <code>/chat [nội dung]</code> · <code>/mic bật|tắt</code> · <code>/cam rộng|cận|che</code></td>
+                <td>Đồng bộ hành động vào cốt truyện để người dẫn truyện và <code>@kuro_0214</code> phản ứng ngay ở lượt sau.</td>
               </tr>
               <tr>
                 <td><strong>Chế độ Thân Mật 18+</strong></td>
@@ -1389,15 +1412,29 @@ Dưới đây là toàn bộ HỒ SƠ CHUYỂN SINH 9 mục từ phòng chat tr�
         });
       });
 
+      const pvCmdBar = document.getElementById('pvCmdBar');
+      const pvCmdTxt = document.getElementById('pvCmdTxt');
+      let lastPvCmd = '';
+      function setPvCmd(cmd) {
+        lastPvCmd = cmd;
+        pvCmdTxt.textContent = cmd;
+        pvCmdBar.classList.add('show');
+      }
+      document.getElementById('pvCmdCopy').addEventListener('click', () => {
+        if (lastPvCmd) copyText(lastPvCmd, 'Đã sao chép lệnh: ' + lastPvCmd);
+      });
+
       const pvMic = document.getElementById('pvMic');
       pvMic.addEventListener('click', () => {
         const off = pvMic.classList.toggle('off');
         pvMic.classList.toggle('on', !off);
         pvMic.textContent = off ? 'Mic: Tắt tiếng' : 'Mic: Bật';
+        setPvCmd(off ? '/mic tắt' : '/mic bật');
       });
       const pvCam = document.getElementById('pvCam');
       const pvCamState = document.getElementById('pvCamState');
       const camModes = ['Góc rộng', 'Cận mặt', 'Tạm che'];
+      const camCmds = ['rộng', 'cận', 'che'];
       let camIdx = 0;
       pvCam.addEventListener('click', () => {
         camIdx = (camIdx + 1) % 3;
@@ -1405,6 +1442,7 @@ Dưới đây là toàn bộ HỒ SƠ CHUYỂN SINH 9 mục từ phòng chat tr�
         pvCam.classList.toggle('off', camIdx === 2);
         pvCam.classList.toggle('on', camIdx !== 2);
         pvCamState.textContent = camModes[camIdx] + ' · 1080p';
+        setPvCmd('/cam ' + camCmds[camIdx]);
       });
       document.querySelectorAll('.pv-tab').forEach(t => {
         t.addEventListener('click', () => {
@@ -1426,6 +1464,8 @@ Dưới đây là toàn bộ HỒ SƠ CHUYỂN SINH 9 mục từ phòng chat tr�
         b.addEventListener('click', () => {
           const on = b.classList.toggle('on');
           b.textContent = on ? 'Đã nhận' : 'Nhận kèo';
+          const req = b.previousElementSibling ? b.previousElementSibling.textContent.trim() : '';
+          if (on && req) setPvCmd('/nhận-kèo ' + req);
         });
       });
       document.querySelectorAll('.pv-flt').forEach(b => {
@@ -1461,6 +1501,7 @@ Dưới đây là toàn bộ HỒ SƠ CHUYỂN SINH 9 mục từ phòng chat tr�
         row.appendChild(document.createTextNode(' ' + val));
         list.appendChild(row);
         list.scrollTop = list.scrollHeight;
+        setPvCmd(val.startsWith('/') ? val : '/chat ' + val);
         pvChatInput.value = '';
       }
       document.getElementById('pvChatSend').addEventListener('click', sendPvChat);
