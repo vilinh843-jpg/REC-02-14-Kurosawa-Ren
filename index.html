@@ -1,0 +1,1386 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>REC 02:14 — Kẻ Đứng Đầu Bảng Donate</title>
+  <meta name="description" content="Cẩm nang nhập vai Dark Rom-Com Tokyo — Nữ Streamer & Kẻ Đứng Đầu Bảng Donate, kèm trình lập hồ sơ XML và bộ lệnh Chuyển Sinh." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@300;400;500;600;700&family=Chakra+Petch:wght@500;600;700&family=JetBrains+Mono:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg: #0F0F23;
+      --bg-deep: #090918;
+      --surface: #16142B;
+      --card: #1E1C35;
+      --card-hover: #252242;
+      --primary: #7C3AED;
+      --primary-soft: rgba(124, 58, 237, 0.16);
+      --secondary: #A78BFA;
+      --accent: #F43F5E;
+      --accent-soft: rgba(244, 63, 94, 0.15);
+      --emerald: #34D399;
+      --text: #E2E8F0;
+      --text-strong: #F8FAFC;
+      --muted: #94A3B8;
+      --border: rgba(167, 139, 250, 0.22);
+      --border-strong: rgba(244, 63, 94, 0.45);
+      --radius-sm: 8px;
+      --radius-md: 14px;
+      --radius-lg: 20px;
+      --shadow: 0 20px 50px rgba(0, 0, 0, 0.55);
+      --font-display: 'Chakra Petch', sans-serif;
+      --font-sans: 'Be Vietnam Pro', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+      --font-mono: 'JetBrains Mono', ui-monospace, Consolas, monospace;
+      --ease: 220ms cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    *, *::before, *::after { box-sizing: border-box; }
+    html { scroll-behavior: smooth; background: var(--bg); color: var(--text); font-size: 16px; }
+    body {
+      margin: 0;
+      min-height: 100vh;
+      font-family: var(--font-sans);
+      line-height: 1.65;
+      background:
+        radial-gradient(circle at 12% 8%, rgba(124, 58, 237, 0.2), transparent 36%),
+        radial-gradient(circle at 88% 16%, rgba(244, 63, 94, 0.15), transparent 34%),
+        radial-gradient(circle at 50% 90%, rgba(76, 29, 149, 0.18), transparent 45%),
+        var(--bg);
+      color: var(--text);
+      overflow-x: hidden;
+    }
+
+    a { color: inherit; text-decoration: none; }
+    button, input, textarea, select { font-family: inherit; }
+    button { cursor: pointer; }
+    :focus-visible { outline: 2px solid var(--secondary); outline-offset: 2px; }
+
+    .container { width: 100%; max-width: 1140px; margin: 0 auto; padding: 0 20px; }
+
+    /* Topbar */
+    .topbar {
+      position: sticky;
+      top: 0;
+      z-index: 40;
+      background: rgba(15, 15, 35, 0.86);
+      backdrop-filter: blur(14px);
+      border-bottom: 1px solid var(--border);
+    }
+    .topbar-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      min-height: 64px;
+    }
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-family: var(--font-display);
+      font-weight: 700;
+      font-size: 1.05rem;
+      letter-spacing: 0.04em;
+      color: var(--text-strong);
+    }
+    .rec-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 3px 9px;
+      border-radius: 99px;
+      background: var(--accent-soft);
+      border: 1px solid var(--border-strong);
+      color: #FDA4AF;
+      font-family: var(--font-mono);
+      font-size: 0.72rem;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+    }
+    .rec-dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: var(--accent);
+      box-shadow: 0 0 10px var(--accent);
+      animation: pulseRec 1.8s infinite;
+    }
+    @keyframes pulseRec {
+      0%, 100% { opacity: 1; transform: scale(1); }
+      50% { opacity: 0.35; transform: scale(0.85); }
+    }
+
+    .nav {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      flex-wrap: wrap;
+    }
+    .nav a {
+      padding: 8px 12px;
+      border-radius: var(--radius-sm);
+      font-size: 0.88rem;
+      font-weight: 500;
+      color: var(--muted);
+      transition: background var(--ease), color var(--ease);
+    }
+    .nav a:hover { background: var(--primary-soft); color: var(--text-strong); }
+    .nav a.cta-nav {
+      background: var(--accent);
+      color: #090918;
+      font-weight: 700;
+    }
+    .nav a.cta-nav:hover { background: #FB7185; color: #090918; }
+
+    /* Hero */
+    .hero { padding: 56px 0 42px; }
+    .hero-grid {
+      display: grid;
+      grid-template-columns: 1.02fr 1.18fr;
+      gap: 32px;
+      align-items: center;
+    }
+    .eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      font-family: var(--font-mono);
+      font-size: 0.76rem;
+      font-weight: 600;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--secondary);
+      margin-bottom: 14px;
+    }
+    h1 {
+      font-family: var(--font-display);
+      font-size: clamp(2.1rem, 4vw, 3.15rem);
+      line-height: 1.12;
+      margin: 0 0 16px;
+      color: var(--text-strong);
+      letter-spacing: 0.01em;
+    }
+    h1 span {
+      background: linear-gradient(90deg, #C4B5FD, #F43F5E);
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+    }
+    .hero-lead {
+      font-size: 1rem;
+      color: #CBD5E1;
+      margin: 0 0 22px;
+      max-width: 54ch;
+    }
+    .tag-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 24px;
+    }
+    .tag {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 5px 11px;
+      border-radius: 99px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      font-size: 0.78rem;
+      color: #CBD5E1;
+    }
+    .tag svg { width: 14px; height: 14px; color: var(--secondary); flex-shrink: 0; }
+    .hero-actions { display: flex; flex-wrap: wrap; gap: 12px; }
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      min-height: 44px;
+      padding: 10px 18px;
+      border-radius: var(--radius-sm);
+      font-size: 0.92rem;
+      font-weight: 600;
+      border: 1px solid transparent;
+      transition: transform var(--ease), background var(--ease), border-color var(--ease), box-shadow var(--ease);
+    }
+    .btn svg { width: 17px; height: 17px; }
+    .btn-primary {
+      background: var(--accent);
+      color: #090918;
+      font-weight: 700;
+      box-shadow: 0 10px 26px rgba(244, 63, 94, 0.3);
+    }
+    .btn-primary:hover { background: #FB7185; transform: translateY(-1px); }
+    .btn-secondary {
+      background: var(--card);
+      color: var(--text-strong);
+      border-color: var(--border);
+    }
+    .btn-secondary:hover { background: var(--card-hover); border-color: var(--secondary); }
+
+    /* Live Preview Card (PC Horizontal Mockup) */
+    .preview-shell {
+      background: var(--bg-deep);
+      border: 1.5px solid #4C1D95;
+      border-radius: var(--radius-md);
+      overflow: hidden;
+      box-shadow: var(--shadow);
+    }
+    .pv-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 9px 14px;
+      background: var(--surface);
+      border-bottom: 1px solid var(--border);
+      font-size: 0.76rem;
+    }
+    .pv-top-left { display: flex; align-items: center; gap: 8px; font-weight: 700; color: var(--text-strong); }
+    .pv-live {
+      background: var(--accent);
+      color: #fff;
+      font-family: var(--font-mono);
+      font-size: 0.68rem;
+      padding: 2px 6px;
+      border-radius: 4px;
+      letter-spacing: 0.06em;
+    }
+    .pv-meta { display: flex; gap: 10px; font-family: var(--font-mono); color: var(--muted); font-size: 0.72rem; }
+    .pv-body { display: grid; grid-template-columns: 1.25fr 0.95fr; min-height: 310px; }
+    .pv-stage {
+      padding: 14px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 12px;
+      background:
+        radial-gradient(circle at 20% 15%, rgba(124, 58, 237, 0.32), transparent 50%),
+        radial-gradient(circle at 80% 85%, rgba(244, 63, 94, 0.24), transparent 48%),
+        #0B0A1A;
+      border-right: 1px solid var(--border);
+    }
+    .pv-pills { display: flex; flex-wrap: wrap; gap: 6px; }
+    .pv-pill {
+      padding: 3px 9px;
+      border-radius: 99px;
+      background: rgba(15, 15, 35, 0.8);
+      border: 1px solid rgba(167, 139, 250, 0.32);
+      font-size: 0.72rem;
+      color: #CBD5E1;
+    }
+    .pv-alert {
+      background: rgba(244, 63, 94, 0.16);
+      border: 1.5px solid var(--accent);
+      border-radius: 10px;
+      padding: 10px 12px;
+      text-align: center;
+      box-shadow: 0 0 22px rgba(244, 63, 94, 0.22);
+    }
+    .pv-alert-top {
+      font-family: var(--font-mono);
+      font-size: 0.68rem;
+      font-weight: 700;
+      color: #FDA4AF;
+      letter-spacing: 0.06em;
+    }
+    .pv-alert-text { font-size: 0.82rem; color: #FFF1F2; margin-top: 4px; line-height: 1.45; }
+    .pv-switch-bar { display: flex; flex-wrap: wrap; gap: 6px; }
+    .pv-chip {
+      padding: 6px 10px;
+      border-radius: 6px;
+      background: var(--card);
+      border: 1px solid var(--border);
+      color: var(--muted);
+      font-size: 0.74rem;
+      font-weight: 600;
+      transition: background var(--ease), color var(--ease), border-color var(--ease);
+    }
+    .pv-chip.active, .pv-chip:hover {
+      background: var(--primary-soft);
+      border-color: var(--secondary);
+      color: var(--text-strong);
+    }
+    .pv-chat { display: flex; flex-direction: column; background: #121124; }
+    .pv-chat-hdr {
+      padding: 8px 12px;
+      font-size: 0.72rem;
+      font-weight: 700;
+      letter-spacing: 0.07em;
+      text-transform: uppercase;
+      color: var(--secondary);
+      border-bottom: 1px solid var(--border);
+      display: flex;
+      justify-content: space-between;
+    }
+    .pv-pin {
+      margin: 8px 10px 4px;
+      padding: 8px 10px;
+      border-radius: 8px;
+      background: linear-gradient(135deg, #9F1239, #E11D48);
+      color: #FFF1F2;
+      font-size: 0.75rem;
+      line-height: 1.38;
+    }
+    .pv-pin-h {
+      display: flex;
+      justify-content: space-between;
+      font-family: var(--font-mono);
+      font-weight: 700;
+      font-size: 0.7rem;
+      margin-bottom: 3px;
+    }
+    .pv-msgs {
+      padding: 8px 10px;
+      display: flex;
+      flex-direction: column;
+      gap: 7px;
+      font-size: 0.76rem;
+      line-height: 1.4;
+      flex: 1;
+    }
+    .pv-msg { color: #CBD5E1; }
+    .pv-msg.kuro {
+      background: rgba(244, 63, 94, 0.12);
+      border-left: 2px solid var(--accent);
+      padding: 5px 7px;
+      border-radius: 0 6px 6px 0;
+      color: #FFE4E6;
+    }
+    .pv-u { font-weight: 700; margin-right: 4px; color: var(--secondary); }
+    .pv-u.k { color: #FDA4AF; }
+
+    /* Sections */
+    section { padding: 48px 0; border-top: 1px solid rgba(167, 139, 250, 0.12); }
+    .sec-head { margin-bottom: 26px; }
+    .sec-kicker {
+      font-family: var(--font-mono);
+      font-size: 0.74rem;
+      font-weight: 600;
+      color: var(--accent);
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      margin-bottom: 6px;
+    }
+    h2 {
+      font-family: var(--font-display);
+      font-size: clamp(1.55rem, 2.6vw, 2.1rem);
+      margin: 0 0 8px;
+      color: var(--text-strong);
+    }
+    .sec-desc { margin: 0; color: var(--muted); max-width: 68ch; font-size: 0.95rem; }
+
+    .grid-2 { display: grid; grid-template-columns: repeat(2, 1fr); gap: 20px; }
+    .grid-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px; }
+    .card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      padding: 22px;
+      transition: border-color var(--ease), transform var(--ease);
+    }
+    .card:hover { border-color: rgba(167, 139, 250, 0.45); }
+    .card-title {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-family: var(--font-display);
+      font-size: 1.12rem;
+      font-weight: 700;
+      color: var(--text-strong);
+      margin: 0 0 10px;
+    }
+    .icon-box {
+      width: 34px;
+      height: 34px;
+      border-radius: 9px;
+      background: var(--primary-soft);
+      border: 1px solid var(--border);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      color: var(--secondary);
+      flex-shrink: 0;
+    }
+    .icon-box.rose { background: var(--accent-soft); border-color: var(--border-strong); color: #FDA4AF; }
+    .icon-box svg { width: 18px; height: 18px; }
+    .card p { margin: 0 0 10px; font-size: 0.92rem; color: #CBD5E1; }
+    .card p:last-child { margin-bottom: 0; }
+
+    /* Progression Timeline */
+    .steps-grid { display: grid; grid-template-columns: repeat(5, 1fr); gap: 12px; margin-top: 20px; }
+    .step-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      padding: 15px;
+    }
+    .step-num {
+      font-family: var(--font-mono);
+      font-size: 0.72rem;
+      font-weight: 700;
+      color: var(--accent);
+      margin-bottom: 6px;
+    }
+    .step-card h3 { font-family: var(--font-display); font-size: 0.96rem; margin: 0 0 6px; color: var(--text-strong); }
+    .step-card p { font-size: 0.82rem; color: var(--muted); margin: 0; line-height: 1.5; }
+
+    /* Character Toggle Card */
+    .char-main {
+      background: linear-gradient(145deg, rgba(30, 28, 53, 0.96), rgba(18, 17, 36, 0.98));
+      border: 1.5px solid var(--border-strong);
+      border-radius: var(--radius-lg);
+      padding: 26px;
+      margin-bottom: 20px;
+    }
+    .char-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 16px;
+      flex-wrap: wrap;
+      margin-bottom: 18px;
+    }
+    .char-name { font-family: var(--font-display); font-size: 1.5rem; font-weight: 700; color: var(--text-strong); margin: 0; }
+    .char-sub { font-family: var(--font-mono); font-size: 0.8rem; color: #FDA4AF; margin-top: 4px; }
+    .mode-tabs { display: flex; gap: 8px; }
+    .mode-tab {
+      min-height: 40px;
+      padding: 8px 14px;
+      border-radius: var(--radius-sm);
+      background: var(--surface);
+      border: 1px solid var(--border);
+      color: var(--muted);
+      font-size: 0.84rem;
+      font-weight: 600;
+      transition: all var(--ease);
+    }
+    .mode-tab.active { background: var(--accent); color: #090918; border-color: var(--accent); font-weight: 700; }
+    .char-meta-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; margin-bottom: 16px; }
+    .meta-box {
+      background: rgba(15, 15, 35, 0.65);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-sm);
+      padding: 12px 14px;
+    }
+    .meta-lbl { font-family: var(--font-mono); font-size: 0.7rem; color: var(--secondary); text-transform: uppercase; letter-spacing: 0.08em; margin-bottom: 4px; }
+    .meta-val { font-size: 0.86rem; color: var(--text); }
+    .quote-box {
+      border-left: 3px solid var(--accent);
+      background: rgba(244, 63, 94, 0.08);
+      padding: 12px 15px;
+      border-radius: 0 var(--radius-sm) var(--radius-sm) 0;
+      font-size: 0.9rem;
+      color: #FFE4E6;
+      font-style: italic;
+    }
+
+    /* XML Builder */
+    .builder-grid { display: grid; grid-template-columns: 1.08fr 0.92fr; gap: 22px; align-items: start; }
+    .preset-row { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 18px; }
+    .preset-btn {
+      min-height: 40px;
+      padding: 8px 13px;
+      border-radius: var(--radius-sm);
+      background: var(--surface);
+      border: 1px solid var(--border);
+      color: var(--text);
+      font-size: 0.82rem;
+      font-weight: 600;
+      transition: all var(--ease);
+    }
+    .preset-btn:hover, .preset-btn.active { background: var(--primary-soft); border-color: var(--secondary); color: var(--text-strong); }
+    .form-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+    .field { display: flex; flex-direction: column; gap: 6px; }
+    .field.full { grid-column: 1 / -1; }
+    label { font-size: 0.82rem; font-weight: 600; color: #CBD5E1; }
+    .helper { font-size: 0.75rem; color: var(--muted); }
+    input[type="text"], input[type="number"], textarea, select {
+      width: 100%;
+      padding: 10px 12px;
+      border-radius: var(--radius-sm);
+      background: var(--bg-deep);
+      border: 1px solid var(--border);
+      color: var(--text-strong);
+      font-size: 0.88rem;
+      transition: border-color var(--ease);
+    }
+    input:focus, textarea:focus, select:focus { border-color: var(--secondary); outline: none; }
+    textarea { resize: vertical; min-height: 74px; }
+    .age-warn {
+      display: none;
+      margin-top: 6px;
+      padding: 8px 10px;
+      border-radius: var(--radius-sm);
+      background: rgba(244, 63, 94, 0.14);
+      border: 1px solid var(--border-strong);
+      color: #FDA4AF;
+      font-size: 0.78rem;
+    }
+    .age-warn.show { display: block; }
+
+    .xml-panel {
+      position: sticky;
+      top: 84px;
+      background: var(--bg-deep);
+      border: 1.5px solid var(--border);
+      border-radius: var(--radius-md);
+      overflow: hidden;
+    }
+    .xml-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 11px 14px;
+      background: var(--surface);
+      border-bottom: 1px solid var(--border);
+      font-family: var(--font-mono);
+      font-size: 0.78rem;
+      color: var(--secondary);
+    }
+    pre.code-box {
+      margin: 0;
+      padding: 16px;
+      font-family: var(--font-mono);
+      font-size: 0.78rem;
+      line-height: 1.58;
+      color: #E2E8F0;
+      white-space: pre-wrap;
+      word-break: break-word;
+      max-height: 430px;
+      overflow-y: auto;
+    }
+    .xml-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      padding: 14px;
+      background: var(--surface);
+      border-top: 1px solid var(--border);
+    }
+    .xml-actions .btn { flex: 1; min-width: 150px; }
+
+    /* Commands Table */
+    .table-wrap { overflow-x: auto; border: 1px solid var(--border); border-radius: var(--radius-md); background: var(--card); }
+    table { width: 100%; border-collapse: collapse; font-size: 0.9rem; }
+    th, td { text-align: left; padding: 13px 16px; border-bottom: 1px solid rgba(167, 139, 250, 0.14); }
+    th { font-family: var(--font-display); color: var(--secondary); background: var(--surface); font-size: 0.86rem; letter-spacing: 0.04em; text-transform: uppercase; }
+    tr:last-child td { border-bottom: none; }
+    code {
+      font-family: var(--font-mono);
+      font-size: 0.82rem;
+      background: var(--bg-deep);
+      border: 1px solid var(--border);
+      padding: 2px 6px;
+      border-radius: 5px;
+      color: #FDA4AF;
+    }
+
+    /* Chuyen Sinh */
+    .copy-card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+    }
+    .copy-card-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      padding: 14px 18px;
+      background: var(--surface);
+      border-bottom: 1px solid var(--border);
+    }
+    .copy-card-head h3 { font-family: var(--font-display); font-size: 1rem; margin: 0; color: var(--text-strong); }
+    .copy-card pre.code-box { max-height: 290px; background: var(--bg-deep); }
+
+    /* Toast */
+    .toast {
+      position: fixed;
+      right: 20px;
+      bottom: 20px;
+      z-index: 90;
+      padding: 12px 16px;
+      border-radius: var(--radius-sm);
+      background: #16142B;
+      border: 1.5px solid var(--emerald);
+      color: var(--text-strong);
+      font-size: 0.86rem;
+      font-weight: 600;
+      box-shadow: 0 14px 36px rgba(0, 0, 0, 0.65);
+      opacity: 0;
+      transform: translateY(12px);
+      pointer-events: none;
+      transition: opacity var(--ease), transform var(--ease);
+    }
+    .toast.show { opacity: 1; transform: translateY(0); }
+
+    footer {
+      padding: 32px 0 46px;
+      border-top: 1px solid var(--border);
+      color: var(--muted);
+      font-size: 0.84rem;
+      text-align: center;
+    }
+
+    @media (max-width: 980px) {
+      .hero-grid, .builder-grid, .grid-2, .grid-3 { grid-template-columns: 1fr; }
+      .steps-grid { grid-template-columns: repeat(2, 1fr); }
+      .char-meta-grid { grid-template-columns: 1fr; }
+      .xml-panel { position: static; }
+    }
+    @media (max-width: 640px) {
+      .pv-body { grid-template-columns: 1fr; }
+      .pv-stage { border-right: none; border-bottom: 1px solid var(--border); }
+      .form-grid, .steps-grid { grid-template-columns: 1fr; }
+      .topbar-inner { padding: 10px 0; flex-direction: column; align-items: flex-start; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after { animation: none !important; transition: none !important; scroll-behavior: auto !important; }
+    }
+  </style>
+</head>
+<body>
+  <header class="topbar">
+    <div class="container topbar-inner">
+      <a href="#top" class="brand">
+        <span class="rec-pill"><span class="rec-dot"></span>REC 02:14</span>
+        <span>KẺ ĐỨNG ĐẦU BẢNG DONATE</span>
+      </a>
+      <nav class="nav" aria-label="Điều hướng chính">
+        <a href="#boi-canh">Bối Cảnh</a>
+        <a href="#nhan-vat">Nhân Vật</a>
+        <a href="#huong-dan">Hướng Dẫn</a>
+        <a href="#chuyen-sinh">Chuyển Sinh</a>
+        <a href="#ho-so-xml" class="cta-nav">Lập Hồ Sơ XML</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="top">
+    <section class="hero" style="border-top:none;">
+      <div class="container hero-grid">
+        <div>
+          <div class="eyebrow">TOKYO MIDNIGHT STREAM · DARK ROM-COM / YANDERE</div>
+          <h1>Đứng Đầu Bảng Donate, <span>Đứng Ngay Dưới Ô Cửa Sổ Nhà Bạn</span></h1>
+          <p class="hero-lead">
+            Bạn là nữ streamer đang lên trên <strong>MiraLive Japan</strong> tại khu phố Shimokitazawa — chơi game, hát đêm, làm bánh và thỉnh thoảng diện đồ hầu gái chiều fan. Suốt 11 tháng qua, <strong>@kuro_0214</strong> luôn đứng hạng 1 bảng donate với cái mồm cay độc khó ở nhất khung chat — cho đến đêm nay, hắn bắt đầu nhắc chính xác những chi tiết chỉ người đứng ngoài phố nhìn lên mới biết.
+          </p>
+          <div class="tag-row">
+            <span class="tag">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+              Nữ Streamer × Stalker Nam Nhật
+            </span>
+            <span class="tag">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M17 2l4 4-4 4"/><path d="M3 11v-1a4 4 0 0 1 4-4h14"/><path d="M7 22l-4-4 4-4"/><path d="M21 13v1a4 4 0 0 1-4 4H3"/></svg>
+              Switch 2 Chiều
+            </span>
+            <span class="tag">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/></svg>
+              Khởi Đầu Stalk Từ Xa · 18+ Mặc Định
+            </span>
+          </div>
+          <div class="hero-actions">
+            <a href="#ho-so-xml" class="btn btn-primary">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M16 18l6-6-6-6"/><path d="M8 6l-6 6 6 6"/></svg>
+              Tạo Hồ Sơ XML &amp; Lên Sóng
+            </a>
+            <a href="#nhan-vat" class="btn btn-secondary">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
+              Xem Hồ Sơ @kuro_0214
+            </a>
+          </div>
+        </div>
+
+        <div class="preview-shell" aria-label="Xem trước khung Livestream MiraLive Japan">
+          <div class="pv-top">
+            <div class="pv-top-left"><span class="pv-live">● LIVE</span><span>MiraLive Japan · Shimokitazawa</span></div>
+            <div class="pv-meta"><span id="pvViewers">2.418 đang xem</span><span>01:45</span></div>
+          </div>
+          <div class="pv-body">
+            <div class="pv-stage">
+              <div class="pv-pills">
+                <span class="pv-pill" id="pvActivity">Làm bánh quy matcha</span>
+                <span class="pv-pill" id="pvOutfit">Đồ hầu gái trắng-đen ren</span>
+              </div>
+              <div class="pv-alert">
+                <div class="pv-alert-top" id="pvAlertTop">SUPERCHAT ĐỎ · ¥50.000 · @kuro_0214 [TOP 1]</div>
+                <div class="pv-alert-text" id="pvAlertMsg">"Mặc bộ hầu gái đi nướng bánh cố tình cúi sát camera câu tiền bọn ngốc này à. Tiện thể, cửa sổ bếp tầng bốn nhà cậu vẫn đang mở hé một khe đấy."</div>
+              </div>
+              <div class="pv-switch-bar" role="group" aria-label="Chọn cảnh stream xem trước">
+                <button type="button" class="pv-chip active" data-scene="bake">Làm bánh hầu gái</button>
+                <button type="button" class="pv-chip" data-scene="game">Chơi game đêm</button>
+                <button type="button" class="pv-chip" data-scene="sing">Hát &amp; Tâm sự</button>
+              </div>
+            </div>
+            <div class="pv-chat">
+              <div class="pv-chat-hdr"><span>Live Chat</span><span style="color:#F43F5E;">TOP 1 GHIM</span></div>
+              <div class="pv-pin">
+                <div class="pv-pin-h"><span>@kuro_0214</span><span id="pvPinYen">¥50.000</span></div>
+                <div id="pvPinText">Cửa sổ bếp tầng bốn nhà cậu vẫn đang mở hé một khe đấy — đi đóng lại ngay.</div>
+              </div>
+              <div class="pv-msgs" id="pvChatList"></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="boi-canh">
+      <div class="container">
+        <div class="sec-head">
+          <div class="sec-kicker">01 · BỐI CẢNH TOKYO</div>
+          <h2>Hai Đầu Tuyến Tàu Điện Sau Nửa Đêm</h2>
+          <p class="sec-desc">Không sống cùng khu nhưng nằm chung một thành phố Tokyo — đủ khoảng cách để ẩn mình sau màn hình, đủ gần để bắt chuyến tàu đêm sang đứng dưới ánh đèn đường Shimokitazawa.</p>
+        </div>
+
+        <div class="grid-3">
+          <article class="card">
+            <h3 class="card-title">
+              <span class="icon-box">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></svg>
+              </span>
+              Shimokitazawa · Căn Hộ Của Bạn
+            </h3>
+            <p>Căn hộ studio tầng 4 ấm cúng với góc bàn PC phủ đèn LED tím–hồng, micro treo tay đỡ, tủ đồ lên sóng mát mẻ cùng gian bếp nhỏ luôn thơm mùi bơ vani mỗi đêm mở sóng làm bánh.</p>
+          </article>
+
+          <article class="card">
+            <h3 class="card-title">
+              <span class="icon-box rose">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="3" width="20" height="14" rx="2"/><line x1="8" y1="21" x2="16" y2="21"/><line x1="12" y1="17" x2="12" y2="21"/></svg>
+              </span>
+              Ikebukuro · Phòng Ba Màn Hình
+            </h3>
+            <p>Cách nhà bạn chưa đầy 30 phút đi tàu là căn phòng tầng 7 kéo rèm kín mít, lạnh mùi điều hòa. Ba màn hình 4K sáng suốt đêm lưu trọn mọi buổi phát sóng, từng khung hình soi chi tiết và lịch sinh hoạt của bạn.</p>
+          </article>
+
+          <article class="card">
+            <h3 class="card-title">
+              <span class="icon-box">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polygon points="23 7 16 12 23 17 23 7"/><rect x="1" y="5" width="15" height="14" rx="2"/></svg>
+              </span>
+              Nền Tảng MiraLive Japan
+            </h3>
+            <p>Nền tảng livestream giải trí phổ thông: chơi game, hát karaoke, tâm sự và làm bánh trực tiếp. Nổi bật với khung chat chạy nhanh, bảng xếp hạng Top Donater và hệ thống Superchat đỏ ghim trên đỉnh.</p>
+          </article>
+        </div>
+
+        <div class="steps-grid" aria-label="Năm chặng tiến triển câu chuyện">
+          <div class="step-card">
+            <div class="step-num">CHẶNG 01</div>
+            <h3>Stalk Từ Xa</h3>
+            <p>Khởi đầu mặc định: Superchat soi chi tiết, DM nặc danh lúc 02:14 và quà đúng số đo đặt trước hộp thư.</p>
+          </div>
+          <div class="step-card">
+            <div class="step-num">CHẶNG 02</div>
+            <h3>Bóng Lưng Góc Phố</h3>
+            <p>Bắt gặp gã đàn ông mặc hoodie đen, đeo kính gọng mảnh ở quán cà phê đối diện hay tiệm tiện lợi đêm.</p>
+          </div>
+          <div class="step-card">
+            <div class="step-num">CHẶNG 03</div>
+            <h3>Giáp Mặt Thật</h3>
+            <p>Tường ngăn màn hình sụp đổ — cái mồm độc địa trên mạng va thẳng vào ánh mắt ám ảnh ngoài đời.</p>
+          </div>
+          <div class="step-card">
+            <div class="step-num">CHẶNG 04</div>
+            <h3>Giằng Co Switch</h3>
+            <p>Trò chơi mèo vờn chuột nóng bỏng: hắn áp chế vì cơn ghen hay bạn nắm thóp cơn nghiện dắt mũi ngược lại.</p>
+          </div>
+          <div class="step-card">
+            <div class="step-num">CHẶNG 05</div>
+            <h3>Ám Ảnh Đồng Thuận</h3>
+            <p>Trên sóng vẫn gõ chat cà khịa fan khác — ngoài đời ngồi ngay góc khuất camera chờ bạn tắt nút LIVE.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="nhan-vat">
+      <div class="container">
+        <div class="sec-head">
+          <div class="sec-kicker">02 · HỒ SƠ NHÂN VẬT</div>
+          <h2>Kẻ Đứng Đầu Bảng Donate &amp; Hai Người Quen Nền</h2>
+          <p class="sec-desc">Bấm chuyển đổi giữa hai mặt tính cách của Kurosawa Ren để nắm rõ nhịp đối đáp khi lên sóng lẫn lúc chạm mặt ngoài đời.</p>
+        </div>
+
+        <div class="char-main">
+          <div class="char-header">
+            <div>
+              <h3 class="char-name">Kurosawa Ren · @kuro_0214</h3>
+              <div class="char-sub">25 TUỔI · NAM · KỸ SƯ AN NINH MẠNG REMOTE (IKEBUKURO) · TOP 1 DONATE 11 THÁNG</div>
+            </div>
+            <div class="mode-tabs" role="tablist">
+              <button type="button" class="mode-tab active" data-face="online">Mặt Trên Mạng</button>
+              <button type="button" class="mode-tab" data-face="irl">Mặt Ngoài Đời &amp; Switch</button>
+            </div>
+          </div>
+
+          <div class="char-meta-grid">
+            <div class="meta-box">
+              <div class="meta-lbl">Ngoại hình</div>
+              <div class="meta-val">Cao 1m82, dáng gầy mảnh vai thẳng, tóc đen rủ nhẹ che mi, kính gọng mảnh, hoodie đen quá khổ.</div>
+            </div>
+            <div class="meta-box">
+              <div class="meta-lbl">Mùi hương &amp; Dấu hiệu</div>
+              <div class="meta-val">Cà phê đen đóng lon lạnh, bạc hà cay. Ghen thì gõ ngón tay vào điện thoại; bị trêu ngược thì đỏ bừng vành tai.</div>
+            </div>
+            <div class="meta-box">
+              <div class="meta-lbl">Khởi đầu nhận diện</div>
+              <div class="meta-val">Ở đầu truyện bạn chỉ biết nick @kuro_0214 — chưa biết tên thật, khuôn mặt hay nghề nghiệp của hắn.</div>
+            </div>
+          </div>
+
+          <p id="renDesc" style="margin:0 0 14px; color:#CBD5E1; font-size:0.94rem;">
+            Mồm miệng cay độc chuẩn dân diễn đàn Nhật: chê bạn chơi game gà, soi từng phân cổ áo trễ vai hay viền ren bộ đồ hầu gái — nhưng tay vừa gõ chửi đã quăng thẳng Superchat đỏ ¥50.000 và mắng sấp mặt bất kỳ gã fan nào dám thả thính bạn.
+          </p>
+          <div class="quote-box" id="renQuote">
+            "Cầm năm vạn yên này mà mua cái tạp dề mới tử tế hơn đi. Cúi xuống lò nướng kiểu đó làm bẩn hết khung chat rồi."
+          </div>
+        </div>
+
+        <div class="grid-2">
+          <article class="card">
+            <h3 class="card-title">
+              <span class="icon-box">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
+              </span>
+              Aoi Haruka · 24 Tuổi (Nữ)
+            </h3>
+            <p><strong>Vai trò:</strong> Bạn thân ngoài đời &amp; đồng nghiệp streamer mảng vẽ và tâm sự.</p>
+            <p>Tóc nâu hạt dẻ ngang vai, nhanh nhạy và tinh ý. Hay ghé căn hộ Shimokitazawa ăn thử mẻ bánh mới nướng, rủ lên sóng chung và là người đầu tiên cảnh báo mỗi khi thấy hộp quà không tên đặt trước cửa.</p>
+          </article>
+
+          <article class="card">
+            <h3 class="card-title">
+              <span class="icon-box rose">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/></svg>
+              </span>
+              Takahashi Daiki · 26 Tuổi (Nam)
+            </h3>
+            <p><strong>Vai trò:</strong> Nhân viên tiệm nguyên liệu làm bánh gần ga Shimokitazawa &amp; ngòi nổ ghen tuông số 1.</p>
+            <p>Hiền lành, lịch sự, hay để phần bơ Pháp ngon và giúp bạn xách đồ nặng tới sảnh chung cư — hoàn toàn vô hại nhưng chỉ cần đứng cười nói vài phút với bạn cũng đủ khiến tối đó @kuro_0214 bùng nổ trên khung chat.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section id="ho-so-xml">
+      <div class="container">
+        <div class="sec-head">
+          <div class="sec-kicker">03 · LẬP HỒ SƠ STREAMER</div>
+          <h2>Xuất Khối Hồ Sơ XML <code>&lt;user_profile&gt;</code></h2>
+          <p class="sec-desc">Điền nhanh thông tin kênh của bạn (hoặc chọn 1 trong 3 mẫu gợi ý), sao chép khối XML và dán thẳng vào phòng chat để bắt đầu lên sóng ngay.</p>
+        </div>
+
+        <div class="preset-row" role="group" aria-label="Mẫu hồ sơ nhanh">
+          <button type="button" class="preset-btn active" data-preset="yuna">Mẫu 1: Yuna (Làm bánh &amp; Đồ hầu gái)</button>
+          <button type="button" class="preset-btn" data-preset="sora">Mẫu 2: Sora (Game đêm &amp; Cà khịa)</button>
+          <button type="button" class="preset-btn" data-preset="hina">Mẫu 3: Hina (Hát đêm &amp; Tâm sự)</button>
+        </div>
+
+        <div class="builder-grid">
+          <form class="card form-grid" id="profileForm" onsubmit="return false;">
+            <div class="field">
+              <label for="fName">Tên / Nghệ danh của bạn</label>
+              <input id="fName" type="text" placeholder="vd: Yuna" />
+            </div>
+            <div class="field">
+              <label for="fChannel">Tên kênh MiraLive</label>
+              <input id="fChannel" type="text" placeholder="vd: Yuna_BakeNight" />
+            </div>
+            <div class="field">
+              <label for="fPronouns">Cách xưng hô mong muốn</label>
+              <input id="fPronouns" type="text" placeholder="vd: tôi - anh / em - anh" />
+            </div>
+            <div class="field">
+              <label for="fAge">Độ tuổi (Tùy chọn — Mặc định để trống)</label>
+              <input id="fAge" type="number" min="1" max="99" placeholder="Để trống nếu muốn giữ mở" />
+              <span class="helper">Để trống sẽ không xuất thuộc tính tuổi trong XML.</span>
+              <div id="ageWarn" class="age-warn">Lưu ý: Độ tuổi dưới 18 sẽ tự động tắt hoàn toàn chế độ 18+ và chuyển sang cốt truyện thuần túy.</div>
+            </div>
+            <div class="field full">
+              <label for="fFocus">Nội dung stream chính</label>
+              <input id="fFocus" type="text" placeholder="Làm bánh, chơi game, hát karaoke, tâm sự đêm khuya..." />
+            </div>
+            <div class="field full">
+              <label for="fOutfits">Gu trang phục lên sóng</label>
+              <input id="fOutfits" type="text" placeholder="Áo trễ vai, váy ngắn mát mẻ, đồ hầu gái trắng-đen viền ren..." />
+            </div>
+            <div class="field full">
+              <label for="fLook">Ngoại hình &amp; Nét thu hút riêng</label>
+              <textarea id="fLook" placeholder="Tóc, vóc dáng, ánh mắt, giọng nói qua micro..."></textarea>
+            </div>
+            <div class="field full">
+              <label for="fTraits">Tính cách (khi lên sóng vs. ngoài đời)</label>
+              <textarea id="fTraits" placeholder="Trên sóng ngọt ngào hay trêu fan, ngoài đời tinh ý..."></textarea>
+            </div>
+            <div class="field full">
+              <label for="fSwitch">Gu Switch 2 chiều</label>
+              <select id="fSwitch">
+                <option value="Linh hoạt 2 chiều — vừa thích cảm giác bị hắn ghen tuông áp chế, vừa thích nắm thóp cơn nghiện để trêu ngược và dắt mũi hắn">Linh hoạt 2 chiều (Vừa bị áp chế vừa lật kèo dắt mũi)</option>
+                <option value="Thiên về trêu ngược cầm trịch — dùng giọng stream và đồ hầu gái khiến tên fan toxic đỏ tai phục tùng">Thiên về User lật kèo cầm trịch (Trêu ngược dắt mũi)</option>
+                <option value="Thiên về bị áp chế — thích cảm giác tên stalker ghen tuông mất kiểm soát dồn vào góc phòng">Thiên về Kurosawa Ren cầm trịch (Yandere áp chế)</option>
+              </select>
+            </div>
+            <div class="field full">
+              <label for="fSecret">Bí mật riêng (Không nhân vật nào tự biết)</label>
+              <textarea id="fSecret" placeholder="Một bí mật nhỏ chỉ riêng bạn biết..."></textarea>
+            </div>
+          </form>
+
+          <div class="xml-panel">
+            <div class="xml-head">
+              <span>user_profile.xml</span>
+              <span>Chuẩn gắn phòng chat</span>
+            </div>
+            <pre class="code-box" id="xmlOutput"></pre>
+            <div class="xml-actions">
+              <button type="button" class="btn btn-primary" id="btnCopyStart">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>
+                Sao chép XML + Bắt đầu
+              </button>
+              <button type="button" class="btn btn-secondary" id="btnCopyOnly">Chỉ sao chép XML</button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="huong-dan">
+      <div class="container">
+        <div class="sec-head">
+          <div class="sec-kicker">04 · HƯỚNG DẪN &amp; LỆNH TIỆN ÍCH</div>
+          <h2>Điều Khiển Nhịp Truyện Theo Ý Bạn</h2>
+          <p class="sec-desc">Bạn có thể nhắn riêng lệnh hoặc đặt ngay đầu tin nhắn hành động. Chế độ 18+ mặc định mở sẵn cho nhân vật trưởng thành và tắt ngay lập tức bất cứ lúc nào bạn muốn.</p>
+        </div>
+
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Mục đích</th>
+                <th>Lệnh sử dụng</th>
+                <th>Hiệu lực</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><strong>Khung Livestream PC</strong></td>
+                <td><code>/stream</code></td>
+                <td>Hiển thị màn hình live nằm ngang MiraLive kèm dòng chat, Superchat đỏ và yêu cầu từ fan.</td>
+              </tr>
+              <tr>
+                <td><strong>Chế độ Thân Mật 18+</strong></td>
+                <td><code>/nsfw đậm</code> · <code>/nsfw nhẹ</code> · <code>/nsfw tắt</code></td>
+                <td>Mặc định <strong>đậm</strong> (trực diện, không cắt cảnh, Switch 2 chiều). Gõ tắt để dừng ngay lập tức.</td>
+              </tr>
+              <tr>
+                <td><strong>Sắc thái không khí</strong></td>
+                <td><code>/mood romcom</code> · <code>ron-gay</code> · <code>ghen-ngam</code> · <code>switch</code> · <code>vo-de</code></td>
+                <td>Điều chỉnh nhịp tâm lý giữa hài hước độc miệng, rợn gáy rình rập hay căng thẳng bùng nổ.</td>
+              </tr>
+              <tr>
+                <td><strong>Độ dài mỗi lượt</strong></td>
+                <td><code>/length 1</code> · <code>/length 2</code> · <code>/length 3</code></td>
+                <td>Mức 1 (gọn nhanh), Mức 2 (mặc định vừa vặn), Mức 3 (dài giàu chi tiết).</td>
+              </tr>
+              <tr>
+                <td><strong>Tua thời gian / Địa điểm</strong></td>
+                <td><code>/tua [thời gian / nơi]</code></td>
+                <td>Chuyển nhanh sang buổi tối hôm sau, lúc đi mua nguyên liệu làm bánh hay lần lên sóng kế tiếp.</td>
+              </tr>
+              <tr>
+                <td><strong>Tóm tắt &amp; Nhắn riêng</strong></td>
+                <td><code>/recap</code> · <code>(OOC: ghi chú)</code></td>
+                <td>Xem lại tình hình hiện tại hoặc gửi yêu cầu riêng ngoài cốt truyện (nhân vật không nghe thấy).</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <section id="chuyen-sinh">
+      <div class="container">
+        <div class="sec-head">
+          <div class="sec-kicker">05 · CHUYỂN SINH PHÒNG CHAT</div>
+          <h2>Sang Phòng Chat Mới Không Mất Mạch Truyện</h2>
+          <p class="sec-desc">Khi câu chuyện đã dài, dùng Phần 1 ở cuối phòng chat cũ để xuất bản tổng kết 9 mục, sau đó dán vào giữa Phần 2 ở phòng chat mới để nối tiếp ngay tại khoảnh khắc đang dừng.</p>
+        </div>
+
+        <div class="grid-2">
+          <div class="copy-card">
+            <div class="copy-card-head">
+              <h3>Phần 1 · Xuất Hồ Sơ 9 Mục (Phòng Cũ)</h3>
+              <button type="button" class="btn btn-secondary" style="min-height:36px;padding:6px 12px;font-size:0.8rem;" id="btnCopyP1">Sao chép Phần 1</button>
+            </div>
+            <pre class="code-box" id="saveP1"></pre>
+          </div>
+
+          <div class="copy-card">
+            <div class="copy-card-head">
+              <h3>Phần 2 · Nạp Hồ Sơ Chơi Tiếp (Phòng Mới)</h3>
+              <button type="button" class="btn btn-primary" style="min-height:36px;padding:6px 12px;font-size:0.8rem;" id="btnCopyP2">Sao chép Phần 2</button>
+            </div>
+            <pre class="code-box" id="saveP2"></pre>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="container">
+      REC 02:14 — Kẻ Đứng Đầu Bảng Donate · Cẩm Nang Dành Cho Người Chơi · Tokyo Midnight Stream
+    </div>
+  </footer>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <script>
+    (function () {
+      const SCENES = {
+        bake: {
+          viewers: '2.418 đang xem',
+          activity: 'Làm bánh quy matcha',
+          outfit: 'Đồ hầu gái trắng-đen ren',
+          alertTop: 'SUPERCHAT ĐỎ · ¥50.000 · @kuro_0214 [TOP 1]',
+          alertMsg: '"Mặc bộ hầu gái đi nướng bánh cố tình cúi sát camera câu tiền bọn ngốc này à. Tiện thể, cửa sổ bếp tầng bốn nhà cậu vẫn đang mở hé một khe đấy."',
+          pinYen: '¥50.000',
+          pinText: 'Cửa sổ bếp tầng bốn nhà cậu vẫn đang mở hé một khe đấy — đi đóng lại ngay.',
+          chats: [
+            { u: 'mika_99', t: 'Bánh nhìn giòn quá trời ơi, cho xin công thức với!!' },
+            { u: 'renji_tk', t: 'Bộ hầu gái hôm nay xịn thật sự, tạp dề ren hợp quá' },
+            { u: '@kuro_0214', k: true, t: 'Câm miệng đi mấy thằng chỉ biết nhìn chằm chằm vào eo người ta.' },
+            { u: 'sora_tea', t: 'Khoan đã sao ông Top 1 biết nhà chủ kênh tầng 4 đang mở cửa sổ??' }
+          ]
+        },
+        game: {
+          viewers: '3.105 đang xem',
+          activity: 'Chơi game kinh dị đêm khuya',
+          outfit: 'Áo trễ vai mỏng & quần ngắn',
+          alertTop: 'SUPERCHAT ĐỎ · ¥30.000 · @kuro_0214 [TOP 1]',
+          alertMsg: '"Giật mình có tí mà tụt cả dây áo rồi kìa, kéo lên ngay đi. Chơi gà thế này mà cũng có hơn ba nghìn đứa ngồi cổ vũ."',
+          pinYen: '¥30.000',
+          pinText: 'Kéo dây áo bên vai trái lên ngay đi. Hôm nay ở tiệm tiện lợi cậu mua sữa dâu chứ gì.',
+          chats: [
+            { u: 'kaito_fps', t: 'Chạy bên phải kìa chủ kênh ơi không là ăn jumpscare bây giờ!!' },
+            { u: '@kuro_0214', k: true, t: 'Đừng có ôm gối sát camera nữa, cố tình câu donate đúng không.' },
+            { u: 'haru_milk', t: 'Ông Top 1 miệng chê mà tháng này ném nửa triệu yên rồi đó haha' }
+          ]
+        },
+        sing: {
+          viewers: '1.984 đang xem',
+          activity: 'Hát acoustic & Tâm sự 02:00',
+          outfit: 'Áo len mỏng hở xương quai xanh',
+          alertTop: 'SUPERCHAT ĐỎ · ¥50.000 · @kuro_0214 [TOP 1]',
+          alertMsg: '"Hát lại đoạn điệp khúc vừa rồi đi. Đừng đọc bình luận của thằng vừa hỏi cậu có bạn trai chưa, rác mắt."',
+          pinYen: '¥50.000',
+          pinText: 'Hát lại đoạn vừa rồi — chỉ nhìn thẳng vào camera thôi.',
+          chats: [
+            { u: 'yuki_music', t: 'Giọng đêm khuya nghe nghiện thật sự, hát thêm một bài nữa đi' },
+            { u: 'daigo_22', t: 'Chủ kênh xinh quá, có người yêu chưa vậy cho anh ứng tuyển' },
+            { u: '@kuro_0214', k: true, t: 'Biến khỏi kênh này đi thằng rác rưởi, cậu ấy không rảnh tiếp loại như mày.' }
+          ]
+        }
+      };
+
+      const REN_FACES = {
+        online: {
+          desc: 'Mồm miệng cay độc chuẩn dân diễn đàn Nhật: chê bạn chơi game gà, soi từng phân cổ áo trễ vai hay viền ren bộ đồ hầu gái — nhưng tay vừa gõ chửi đã quăng thẳng Superchat đỏ ¥50.000 và mắng sấp mặt bất kỳ gã fan nào dám thả thính bạn.',
+          quote: '"Cầm năm vạn yên này mà mua cái tạp dề mới tử tế hơn đi. Cúi xuống lò nướng kiểu đó làm bẩn hết khung chat rồi."'
+        },
+        irl: {
+          desc: 'Ngoài đời lầm lì u ám, ghen tuông nặng và mang bản năng chiếm hữu mạnh khi dồn bạn vào góc phòng — nhưng điểm yếu chí mạng là cơn nghiện bạn không thuốc chữa. Chỉ cần bạn gọi thẳng @kuro_0214 bằng giọng làm stream và trêu ngược lại, vành tai trắng của hắn lập tức đỏ rực và mất sạch phòng tuyến.',
+          quote: '"Đừng có dùng cái giọng làm stream đó mà gọi tên tôi… khốn thật, cậu cố tình chỉnh dây váy hầu gái ngay trước mặt tôi đúng không…"'
+        }
+      };
+
+      const PRESETS = {
+        yuna: {
+          name: 'Yuna',
+          channel: 'Yuna_BakeNight',
+          pronouns: 'tôi - anh',
+          focus: 'Làm bánh ngọt đêm khuya, hát acoustic nhẹ và trò chuyện cùng fan',
+          outfits: 'Váy ngắn cổ vuông mát mẻ, áo trễ vai và bộ đồ hầu gái trắng-đen viền ren mỗi dịp đạt mốc donate',
+          look: 'Tóc nâu dài buộc lỏng lệch một bên, làn da sáng hay ửng hồng khi đứng cạnh lò nướng, nụ cười dễ gần',
+          traits: 'Trên sóng dịu dàng hay cười trêu khung chat; ngoài đời khá bình tĩnh, tinh ý và thích thử thách giới hạn của người khác',
+          switchPref: 'Linh hoạt 2 chiều — vừa thích cảm giác bị hắn ghen tuông áp chế, vừa thích nắm thóp cơn nghiện để trêu ngược và dắt mũi hắn',
+          secret: 'Đã âm thầm lưu lại toàn bộ ảnh chụp màn hình những dòng Superchat kỳ lạ của @kuro_0214 vào một thư mục khóa mật khẩu vì vừa thấy rợn gáy vừa tò mò muốn biết kẻ sau màn hình trông ra sao.'
+        },
+        sora: {
+          name: 'Sora',
+          channel: 'SoraPlays_JP',
+          pronouns: 'tôi - anh',
+          focus: 'Chơi game kinh dị/FPS đêm khuya, tâm sự và mặc đồ hầu gái khi thua kèo cược với khung chat',
+          outfits: 'Áo trễ vai rộng, quần ngắn mát mẻ, tất cao cổ và đồ hầu gái ren khi trả kèo',
+          look: 'Tóc đen ngắn ngang xương quai xanh, ánh mắt sắc linh hoạt, giọng nói gọn và bắt mic',
+          traits: 'Trên sóng thích cà khịa ngược lại fan và cực giỏi giữ nhịp trêu đám hay ghen; ngoài đời độc lập và lì lợm',
+          switchPref: 'Thiên về trêu ngược cầm trịch — dùng giọng stream và đồ hầu gái khiến tên fan toxic đỏ tai phục tùng',
+          secret: 'Cố tình chưa chặn @kuro_0214 dù hắn hay nói chuyện độc địa, vì sự chú ý điên cuồng của hắn mang lại cảm giác kích thích kỳ lạ mỗi lần đèn báo Superchat đỏ bật sáng.'
+        },
+        hina: {
+          name: 'Hina',
+          channel: 'Hina_Midnight',
+          pronouns: 'em - anh',
+          focus: 'Hát ballad/city-pop đệm piano, tâm sự đêm khuya và nướng bánh quy bơ cuối tuần',
+          outfits: 'Áo len mỏng hở xương quai xanh, váy xếp ly ngắn gọn gàng, thỉnh thoảng đeo vòng cổ ren',
+          look: 'Dáng nhỏ nhắn, tóc đen dài uốn nhẹ, giọng khàn ngọt dễ gây nghiện qua tai nghe',
+          traits: 'Bề ngoài có vẻ mềm mỏng dễ bị bắt nạt nhưng khi bị dồn vào chân tường lại rất lì và khó đoán',
+          switchPref: 'Thiên về bị áp chế — thích cảm giác tên stalker ghen tuông mất kiểm soát dồn vào góc phòng',
+          secret: 'Mấy tuần gần đây đã có cảm giác ai đó đứng dưới cột đèn bên kia ngõ nhìn lên ban công tầng 4, nhưng vẫn giấu không kể với Aoi Haruka.'
+        }
+      };
+
+      const SAVE_P1 = `(OOC: LỆNH CHUYỂN SINH — TỔNG KẾT TOÀN BỘ HỒ SƠ ĐỂ CHUYỂN PHÒNG CHAT MỚI)
+
+Hãy DỪNG CÂU CHUYỆN NGAY TẠI ĐÂY.
+- KHÔNG đẩy cốt truyện thêm, KHÔNG viết tiếp cảnh hay lời thoại mới.
+- Chỉ dùng văn bản thuần, đề mục và gạch đầu dòng rõ ràng để tôi dễ đọc, kiểm tra lại và chỉnh sửa trước khi mang sang phòng chat mới.
+- TUYỆT ĐỐI KHÔNG tóm tắt qua loa, KHÔNG làm mềm hóa tính cách toxic/ghen ngầm/ám ảnh của Kurosawa Ren và KHÔNG bịa thêm chi tiết chưa từng xảy ra. Nếu có chi tiết nào không còn nhớ chắc chắn, ghi thẳng là [Chưa rõ - cần người chơi bổ sung].
+
+Hãy viết bản HỒ SƠ CHUYỂN SINH đầy đủ, chính xác theo đúng 9 MỤC dưới đây:
+
+====================================================================
+I. MỐC THỜI GIAN, ĐỊA ĐIỂM & TRẠNG THÁI LIVESTREAM
+====================================================================
+- Thứ/Ngày/Giờ hiện tại tại Tokyo:
+- Địa điểm chính xác (Căn hộ Shimokitazawa / Khu phố Shimokitazawa / Căn hộ 3 màn hình ở Ikebukuro / Nơi khác), thời tiết, ánh sáng và mùi hương:
+- Trạng thái kênh MiraLive Japan (Đang LIVE với bao nhiêu mắt xem, tiêu đề buổi live, hoạt động hiện tại — hay đã tắt sóng):
+
+====================================================================
+II. HỒ SƠ STREAMER CỦA TÔI & TRANG PHỤC HIỆN TẠI
+====================================================================
+- Nghệ danh, Tên kênh MiraLive, Cách xưng hô đang dùng (giữ nguyên tuổi nếu tôi từng tự khai báo; nếu để trống thì ghi [Để mở]):
+- Ngoại hình, gu nội dung stream, trang phục đang mặc lúc dừng (vd: đồ hầu gái, áo trễ vai, váy ngắn, tất cao cổ...) & tình trạng cơ thể/dấu vết (nếu có):
+- Những món quà lạ / đồ vật liên quan đến @kuro_0214 mà tôi đang giữ:
+- Bí mật riêng của nhân vật tôi (ghi rõ phần nào ĐÃ LỘ, phần nào CHƯA LỘ):
+
+====================================================================
+III. TIẾN ĐỘ STALK, MANH MỐI & MỨC ĐỘ NHẬN DIỆN
+====================================================================
+- Chặng hiện tại (Chặng 1 Stalk từ xa → Chặng 5 Ám ảnh đồng thuận):
+- Tôi ĐÃ BIẾT những gì về @kuro_0214 (đã thấy mặt chưa, đã biết tên thật Kurosawa Ren chưa, đã biết hắn sống ở Ikebukuro/làm IT chưa):
+- Những manh mối rình rập đã xảy ra (Superchat soi chi tiết, DM nặc danh, quà đúng số đo, lần bắt gặp bóng lưng ở Shimokitazawa...):
+
+====================================================================
+IV. TRẠNG THÁI KUROSAWA REN & HAI NGƯỜI QUEN NỀN
+====================================================================
+1. Kurosawa Ren (@kuro_0214 · 25 tuổi · Ikebukuro): Vị trí hiện tại, thái độ mặt ngoài vs. mức độ ghen tuông/ám ảnh/nghiện ngập lúc này, tổng mức donate đáng chú ý gần đây:
+2. Aoi Haruka (24 tuổi · Bạn thân/đồng nghiệp streamer): Lần tương tác gần nhất & mức độ nghi ngờ về tên Top 1 donate:
+3. Takahashi Daiki (26 tuổi · Nhân viên tiệm nguyên liệu làm bánh): Lần tương tác gần nhất & có vừa vô tình kích cơn ghen của Ren không:
+
+====================================================================
+V. BIÊN NIÊN SỬ SỰ KIỆN & CÁC BUỔI STREAM ĐÃ QUA
+====================================================================
+- Tóm tắt theo trình tự thời gian các buổi livestream nổi bật, các lần đối đáp toxic/Superchat đỏ, các lần chạm mặt hoặc giăng bẫy ngoài đời thực.
+- Các lời hẹn, nút thắt hoặc tình huống ghen tuông chưa giải quyết.
+
+====================================================================
+VI. TƯỜNG LỬA NHẬN THỨC (AI BIẾT GÌ — AI CHƯA BIẾT GÌ)
+====================================================================
+1. ĐIỀU KUROSAWA REN ĐÃ BIẾT về tôi (ghi rõ biết qua stream hay qua rình rập ngoài đời thực).
+2. ĐIỀU KUROSAWA REN & CÁC NPC TUYỆT ĐỐI CHƯA BIẾT (bí mật hồ sơ, suy nghĩ nội tâm chưa nói, hành động khi họ vắng mặt).
+
+====================================================================
+VII. LỊCH SỬ THÂN MẬT 18+ & THẾ SWITCH 2 CHIỀU
+====================================================================
+- Đã có tương tác thân mật/đụng chạm tới giới hạn nào, ở địa điểm nào (góc bàn PC, gian bếp, phòng 3 màn hình...):
+- Thế Switch đã diễn ra ra sao (Ren cầm trịch áp chế hay tôi nắm thóp cơn nghiện dắt mũi ngược lại; phản ứng đỏ tai/vỡ nhịp và thái độ toxic sau đó của hắn):
+- Dấu vết vật lý hoặc thỏa thuận ngầm còn hiệu lực:
+
+====================================================================
+VIII. KHUNG HÌNH ĐÓNG BĂNG CỦA CẢNH HIỆN TẠI
+====================================================================
+- Không gian chi tiết, ánh sáng đèn LED/phố đêm, âm thanh và những người đang có mặt trong tầm nghe nhìn.
+- Vị trí đứng/ngồi, khoảng cách cơ thể, trang phục và đồ vật trên tay từng người ngay lúc dừng.
+- Trích chính xác 2–4 câu hành động hoặc lời thoại CUỐI CÙNG vừa diễn ra ngay trước lúc dừng.
+
+====================================================================
+IX. GHI CHÚ VĂN PHONG, CHẾ ĐỘ & THỎA THUẬN RIÊNG
+====================================================================
+- Chế độ hiện tại: /nsfw (đậm/nhẹ/tắt), /mood, /length.
+- Mọi lưu ý riêng về nhịp độ, cách xưng hô hoặc gu tương tác tôi từng nhắc cần tiếp tục giữ nguyên.`;
+
+      const SAVE_P2 = `(OOC: NẠP HỒ SƠ CHUYỂN SINH — TIẾP TỤC CÂU CHUYỆN TỪ PHÒNG CHAT CŨ)
+
+Dưới đây là toàn bộ HỒ SƠ CHUYỂN SINH 9 mục từ phòng chat trước. Hãy thực hiện đúng 5 yêu cầu sau:
+1. Ghi nhận toàn bộ thông tin bên dưới là sự thật cố định — không tự sửa, không làm mềm hóa cái mồm toxic/ghen ngầm của Kurosawa Ren.
+2. Giữ chặt Tường lửa nhận thức theo Mục VI: Kurosawa Ren và các nhân vật phụ chỉ biết phần ĐÃ BIẾT, tuyệt đối không biết phần CHƯA BIẾT.
+3. Khôi phục chính xác trạng thái LIVE/OFFLINE, trang phục hiện tại, tiến độ Stalk (Chặng 1-5), thế Switch 2 chiều, chế độ /nsfw, /mood, /length và hiển thị đầy đủ trong Nhật Ký REC 02:14 ở cuối lượt.
+4. Giữ nguyên nguyên tắc nhập vai (không viết hộ lời thoại/hành động của tôi, không tự gán tuổi nếu tôi để mở, không hỏi chọn A/B cuối lượt; chỉ dùng khung HTML khi đang Livestream hoặc gọi /stream).
+5. Tóm tắt nối nhịp gọn 2-3 câu ngay tại KHUNG HÌNH ĐÓNG BĂNG (Mục VIII), rồi tiếp tục câu chuyện tự nhiên ngay từ đúng khoảnh khắc đó.
+
+--- BẮT ĐẦU HỒ SƠ CHUYỂN SINH ---
+
+[Dán toàn bộ bản Hồ Sơ Chuyển Sinh 9 mục từ phòng chat cũ vào đây]
+
+--- KẾT THÚC HỒ SƠ CHUYỂN SINH ---`;
+
+      function escapeXml(str) {
+        return String(str || '')
+          .replace(/&/g, '&amp;')
+          .replace(/"/g, '&quot;')
+          .replace(/</g, '&lt;')
+          .replace(/>/g, '&gt;');
+      }
+
+      function showToast(msg) {
+        const el = document.getElementById('toast');
+        el.textContent = msg;
+        el.classList.add('show');
+        clearTimeout(window.__toastTimer);
+        window.__toastTimer = setTimeout(() => el.classList.remove('show'), 2400);
+      }
+
+      function copyText(text, successMsg) {
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          navigator.clipboard.writeText(text).then(() => showToast(successMsg)).catch(() => fallbackCopy(text, successMsg));
+        } else {
+          fallbackCopy(text, successMsg);
+        }
+      }
+
+      function fallbackCopy(text, successMsg) {
+        const ta = document.createElement('textarea');
+        ta.value = text;
+        ta.style.position = 'fixed';
+        ta.style.opacity = '0';
+        document.body.appendChild(ta);
+        ta.select();
+        document.execCommand('copy');
+        document.body.removeChild(ta);
+        showToast(successMsg);
+      }
+
+      // Render Hero Preview
+      function renderScene(key) {
+        const s = SCENES[key];
+        document.getElementById('pvViewers').textContent = s.viewers;
+        document.getElementById('pvActivity').textContent = s.activity;
+        document.getElementById('pvOutfit').textContent = s.outfit;
+        document.getElementById('pvAlertTop').textContent = s.alertTop;
+        document.getElementById('pvAlertMsg').textContent = s.alertMsg;
+        document.getElementById('pvPinYen').textContent = s.pinYen;
+        document.getElementById('pvPinText').textContent = s.pinText;
+        const list = document.getElementById('pvChatList');
+        list.innerHTML = '';
+        s.chats.forEach(c => {
+          const row = document.createElement('div');
+          row.className = 'pv-msg' + (c.k ? ' kuro' : '');
+          const u = document.createElement('span');
+          u.className = 'pv-u' + (c.k ? ' k' : '');
+          u.textContent = c.u + ':';
+          row.appendChild(u);
+          row.appendChild(document.createTextNode(' ' + c.t));
+          list.appendChild(row);
+        });
+      }
+
+      document.querySelectorAll('.pv-chip').forEach(btn => {
+        btn.addEventListener('click', () => {
+          document.querySelectorAll('.pv-chip').forEach(b => b.classList.remove('active'));
+          btn.classList.add('active');
+          renderScene(btn.dataset.scene);
+        });
+      });
+
+      // Render Ren Two Faces
+      document.querySelectorAll('.mode-tab').forEach(tab => {
+        tab.addEventListener('click', () => {
+          document.querySelectorAll('.mode-tab').forEach(t => t.classList.remove('active'));
+          tab.classList.add('active');
+          const f = REN_FACES[tab.dataset.face];
+          document.getElementById('renDesc').textContent = f.desc;
+          document.getElementById('renQuote').textContent = f.quote;
+        });
+      });
+
+      // XML Builder
+      const fName = document.getElementById('fName');
+      const fChannel = document.getElementById('fChannel');
+      const fPronouns = document.getElementById('fPronouns');
+      const fAge = document.getElementById('fAge');
+      const fFocus = document.getElementById('fFocus');
+      const fOutfits = document.getElementById('fOutfits');
+      const fLook = document.getElementById('fLook');
+      const fTraits = document.getElementById('fTraits');
+      const fSwitch = document.getElementById('fSwitch');
+      const fSecret = document.getElementById('fSecret');
+      const ageWarn = document.getElementById('ageWarn');
+      const xmlOutput = document.getElementById('xmlOutput');
+
+      function buildXml() {
+        const rawAge = fAge.value.trim();
+        const parsedAge = rawAge ? Math.floor(Number(rawAge)) : NaN;
+        const validAge = (!isNaN(parsedAge) && parsedAge >= 1 && parsedAge <= 99) ? parsedAge : NaN;
+        if (!isNaN(validAge) && validAge < 18) {
+          ageWarn.classList.add('show');
+        } else {
+          ageWarn.classList.remove('show');
+        }
+
+        const ageAttr = !isNaN(validAge) ? ` age="${validAge}"` : '';
+        const xml = `<user_profile>
+  <streamer name="${escapeXml(fName.value.trim() || 'Yuna')}" channel="${escapeXml(fChannel.value.trim() || 'Yuna_BakeNight')}" gender="Nữ"${ageAttr} pronouns="${escapeXml(fPronouns.value.trim() || 'tôi - anh')}" />
+  <content focus="${escapeXml(fFocus.value.trim() || 'Làm bánh, chơi game, hát và tâm sự')}" outfits="${escapeXml(fOutfits.value.trim() || 'Đồ mát mẻ, áo trễ vai, thỉnh thoảng mặc đồ hầu gái')}" />
+  <appearance look="${escapeXml(fLook.value.trim() || 'Tự nhiên, cuốn hút')}" traits="${escapeXml(fTraits.value.trim() || 'Duyên dáng khi lên sóng, tinh ý ngoài đời')}" />
+  <dynamic switch_preference="${escapeXml(fSwitch.value)}" />
+  <secrets ooc_only="true">${escapeXml(fSecret.value.trim() || 'Chưa khai báo bí mật riêng.')}</secrets>
+</user_profile>`;
+        xmlOutput.textContent = xml;
+        return xml;
+      }
+
+      function applyPreset(key) {
+        const p = PRESETS[key];
+        fName.value = p.name;
+        fChannel.value = p.channel;
+        fPronouns.value = p.pronouns;
+        fAge.value = '';
+        fFocus.value = p.focus;
+        fOutfits.value = p.outfits;
+        fLook.value = p.look;
+        fTraits.value = p.traits;
+        fSwitch.value = p.switchPref;
+        fSecret.value = p.secret;
+        buildXml();
+      }
+
+      document.querySelectorAll('.preset-btn').forEach(btn => {
+        btn.addEventListener('click', () => {
+          document.querySelectorAll('.preset-btn').forEach(b => b.classList.remove('active'));
+          btn.classList.add('active');
+          applyPreset(btn.dataset.preset);
+        });
+      });
+
+      [fName, fChannel, fPronouns, fAge, fFocus, fOutfits, fLook, fTraits, fSwitch, fSecret].forEach(el => {
+        el.addEventListener('input', buildXml);
+        el.addEventListener('change', buildXml);
+      });
+
+      document.getElementById('btnCopyStart').addEventListener('click', () => {
+        copyText(buildXml() + '\n\nBắt đầu', 'Đã sao chép hồ sơ XML + Bắt đầu!');
+      });
+      document.getElementById('btnCopyOnly').addEventListener('click', () => {
+        copyText(buildXml(), 'Đã sao chép khối XML <user_profile>!');
+      });
+
+      document.getElementById('saveP1').textContent = SAVE_P1;
+      document.getElementById('saveP2').textContent = SAVE_P2;
+      document.getElementById('btnCopyP1').addEventListener('click', () => copyText(SAVE_P1, 'Đã sao chép Chuyển Sinh Phần 1!'));
+      document.getElementById('btnCopyP2').addEventListener('click', () => copyText(SAVE_P2, 'Đã sao chép Chuyển Sinh Phần 2!'));
+
+      renderScene('bake');
+      applyPreset('yuna');
+    })();
+  </script>
+</body>
+</html>
